@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d08">
+<meta name="description" content="KINETRA — personal fitness platform untuk latihan, nutrisi, dan progres tubuh.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-512.png" type="image/png"><link rel="apple-touch-icon" href="./icon-512.png">
+<title>KINETRA — Personal Fitness</title>
+<style>
+:root{--bg:#090d08;--panel:#171b17;--panel2:#20251e;--line:#2d342b;--text:#f1f5ed;--muted:#98a092;--accent:#b7ff00;--lime2:#d2ff69;--purple:#d45cff;--mint:#d8e8bd;--radius:22px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#202b12 0,#0a0e08 42%,#080b08 100%);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;letter-spacing:-.01em}
+header{position:sticky;top:0;z-index:8;background:#0b1009eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0b;padding:13px max(16px,calc((100vw - 520px)/2))}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#000 url("./icon-512.png") center/cover no-repeat;border:1px solid #ffffff20;box-shadow:0 0 18px #b7ff0020;font-size:0}.brand strong{display:block;font-size:14px;letter-spacing:.01em}.brand small{color:var(--muted);font-size:11px}
+main{max-width:520px;margin:auto;padding:18px 15px 112px}
+.hero{padding:20px;border:1px solid #ffffff0c;border-radius:26px;background:linear-gradient(135deg,#202c13,#171d12 55%,#1c2417);margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-70px;top:-90px;border:1px solid #b7ff0030;box-shadow:0 0 0 16px #b7ff0008,0 0 0 34px #b7ff0005}
+.eyebrow{color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.hero h1{font-size:clamp(25px,7vw,34px);line-height:1.08;margin:8px 0;letter-spacing:-.045em}.hero p{color:#b7c0ae;margin:8px 0 0;font-size:12px;max-width:92%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(145deg,#1b201b,#151915);border:1px solid #ffffff0b;border-radius:var(--radius);padding:15px;margin-bottom:11px;box-shadow:0 8px 24px #0002}
+.metric{min-height:104px;position:relative;overflow:hidden}.metric small{color:var(--muted);font-size:11px}.metric b{display:block;font-size:25px;margin:3px 0;font-weight:750;letter-spacing:-.04em}.metric em{font-size:10px;color:var(--muted);font-style:normal}
+h2{font-size:17px;margin:22px 0 10px;letter-spacing:-.02em}h3{font-size:14px;margin:0 0 8px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{border-radius:999px;padding:5px 9px;background:#293322;color:#d9e7c9;font-size:10px;font-weight:750;border:1px solid #ffffff0b}
+.good{color:var(--accent)}.warn{color:#ffc857}
+button,.btn{border:0;border-radius:14px;padding:12px 15px;background:var(--accent);color:#17200a;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 5px 18px #b7ff0020;transition:transform .15s,filter .15s}
+button:active{transform:scale(.98)}.secondary{background:#242a23;color:var(--text);border:1px solid #ffffff12;box-shadow:none}.danger{background:#492634;color:#ffd5dd}
+.tabs{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);z-index:10;background:#292d28ed;border:1px solid #ffffff1c;border-radius:999px;display:flex;justify-content:center;padding:6px;gap:3px;width:min(94vw,470px);box-shadow:0 12px 35px #0009;backdrop-filter:blur(18px)}
+.tabs button{flex:1;max-width:110px;background:transparent;color:#9ba296;padding:8px 3px;font-size:10px;line-height:1.35;box-shadow:none;border-radius:999px}.tabs button.active{background:var(--accent);color:#17200a}
+.view{display:none}.view.active{display:block}
+.bar{height:10px;background:#30372d;border-radius:20px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#e1ff84);border-radius:20px;box-shadow:0 0 14px #b7ff0055}
+.exercise{padding:12px 0;border-top:1px solid #ffffff0c}.exercise:first-child{border-top:0}.exercise label{display:flex;gap:11px;align-items:flex-start}.exercise input{accent-color:var(--accent);width:18px;height:18px;margin-top:3px;flex-shrink:0}.exercise b{display:block;font-size:13px}.exercise small{color:var(--muted);font-size:11px}
+input,select,textarea{width:100%;background:#0d120c;color:var(--text);border:1px solid #343d30;border-radius:12px;padding:12px;font:inherit;margin:5px 0 12px}label.field{display:block;color:var(--muted);font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #ffffff0c}th{color:var(--muted);font-weight:600}
+.note{background:#1b2817;border-left:3px solid var(--accent);padding:12px;border-radius:10px;color:#d0ddc5;font-size:12px}.tiny{font-size:11px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.hidden{display:none!important}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--accent);color:#17200a;padding:10px 16px;border-radius:99px;font-weight:800;display:none;z-index:20;font-size:12px}
+.home-top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 16px}.hello{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#64765a,#252f1e);border:2px solid #b7ff004d;display:grid;place-items:center;font-weight:800;color:#e9ffd0}.hello small{display:block;color:var(--muted);font-size:10px}.hello strong{font-size:15px}.round-btn{width:40px;height:40px;border-radius:50%;padding:0;background:#222920;color:#dce6d5;border:1px solid #ffffff15;box-shadow:none}
+.ring-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:center}.rings{width:100%;max-width:190px;display:block;margin:auto}.ring-legend{display:grid;gap:12px}.legend-item{display:flex;align-items:center;gap:8px;font-size:11px}.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}.legend-item small{display:block;color:var(--muted);font-size:9px}
+.ring-card{padding:12px}.mini-chart{width:100%;height:65px;display:block;margin-top:8px}.quest-card{background:linear-gradient(145deg,#1b201b,#151915)}.quest-track{height:13px;border-radius:30px;background:#30352f;overflow:hidden;margin:12px 0}.quest-track span{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:30px}
+.xp-row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}.xp-item{height:70px;border-radius:18px;background:#2a3028;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:8px 3px;font-size:9px;color:#e9efdf}.xp-item:nth-child(1),.xp-item:nth-child(4){background:#b7ff00;color:#18200b}.xp-item:nth-child(2){background:#d45cff;color:#23122c}.xp-item:nth-child(3){background:#d8e8bd;color:#26301e}.xp-item:nth-child(5){background:#bfc2bb;color:#20231e}.xp-item b{font-size:10px}
+.daybtn{font-size:11px;padding:10px 8px;line-height:1.3}.daybtn.active{background:var(--accent);color:#17200a}
+.progress-gauge{height:12px;background:#30372d;border-radius:30px;overflow:hidden}.progress-gauge span{display:block;height:100%;background:var(--accent);border-radius:30px}
+@media(min-width:700px){main{padding-top:24px}.tabs{bottom:18px}.hero{padding:24px}}
+.workout-exercise{padding:11px 0}.workout-exercise label{align-items:center;gap:9px}.exercise-thumb{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(145deg,#39492b,#202a1b);color:var(--accent);font-size:14px;font-weight:900;border:1px solid #b7ff0020}.exercise-copy{flex:1;min-width:0}.exercise-copy b{font-size:12px}.exercise-copy small{display:block;line-height:1.4;margin-top:3px}.exercise-play{width:28px;height:28px;border-radius:50%;background:#252d22;color:var(--accent);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.top-tabs{position:sticky;top:64px;z-index:7;display:flex;gap:5px;overflow-x:auto;padding:9px 12px;background:#0b1009f2;border-bottom:1px solid #ffffff12;scrollbar-width:none}
+.top-tabs::-webkit-scrollbar{display:none}
+.top-tabs button{flex:1 0 auto;min-width:62px;padding:9px 10px;border-radius:999px;background:#20261e;color:#aeb7a5;border:1px solid #ffffff0c;box-shadow:none;font-size:11px;white-space:nowrap}
+.top-tabs button span{margin-left:4px}
+.top-tabs button.active{background:var(--accent);color:#17200a;border-color:transparent}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:-4px 0 15px}
+.quick-actions button{padding:13px 9px;font-size:12px}
+.quick-actions button span{margin-right:5px}
+.progress-summary{margin-bottom:10px}
+@media(max-width:390px){.top-tabs{padding-left:8px;padding-right:8px}.top-tabs button{min-width:58px;padding:8px 7px;font-size:10px}.top-tabs button span{margin-left:2px}}
+
+.auth-pending header,.auth-pending .top-tabs,.auth-pending main,.auth-pending .tabs,.auth-pending #toast{display:none!important}
+#authGate{min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#202b13 0%,#080a07 55%)}
+#authGate.visible{display:flex}
+.auth-panel{width:min(100%,420px);padding:28px;border:1px solid #343d2b;border-radius:24px;background:#151a13;text-align:center;box-shadow:0 20px 70px #0008}
+.auth-mark{width:76px;height:76px;object-fit:contain;margin:0 auto 18px;border-radius:18px}
+.auth-panel h1{font-size:30px;margin:8px 0}.auth-panel p{color:var(--muted);line-height:1.6;font-size:13px}.auth-panel button{width:100%;margin-top:16px}
+.profile-hero{display:flex;align-items:center;gap:15px;padding:18px;background:linear-gradient(135deg,#26351a,#171d14);border:1px solid #b7ff0030;border-radius:22px;margin-bottom:14px}
+.profile-photo{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:#20291b;flex-shrink:0}
+.profile-meta{min-width:0;flex:1}.profile-meta h2{font-size:19px;margin:0 0 3px;overflow-wrap:anywhere}.profile-meta p{font-size:12px;color:var(--muted);margin:0;overflow-wrap:anywhere}.profile-tag{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:99px;background:#b7ff0018;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.08em}
+.profile-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}.profile-actions button{width:100%}
+.account-detail{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff0d;font-size:12px}.account-detail span:first-child{color:var(--muted)}.account-detail span:last-child{text-align:right;overflow-wrap:anywhere}
+
+.exercise-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #ffffff0c}
+.exercise-check{width:19px;height:19px;accent-color:var(--accent);flex-shrink:0}
+.exercise-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;background:transparent;color:var(--text);box-shadow:none;border:0;padding:0}
+.exercise-open .exercise-copy{flex:1;min-width:0}.exercise-open .exercise-copy b{display:block;font-size:12px}.exercise-open .exercise-copy small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}
+.exercise-play{width:30px;height:30px;border-radius:50%;background:#252d22;color:var(--accent);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+/* KINETRA video exercise guide */
+.guide-media{margin:14px 0;padding:14px;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(145deg,#1b2417,#111710)}
+.guide-media .row{margin-bottom:10px}.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#050805}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-fallback,.video-search{display:inline-flex;margin-top:10px;color:var(--accent);font-size:12px;font-weight:800;text-decoration:none}
+.video-placeholder{min-height:180px;border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#26351b,#0d120c 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.video-play{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#17200a;font-size:18px;margin-bottom:10px;box-shadow:0 0 24px #b7ff0030}
+.video-placeholder p{max-width:300px;margin:7px 0 0}
+#exerciseGuide{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:#000b;padding:12px}
+#exerciseGuide.visible{display:flex}
+.guide-panel{width:min(100%,560px);max-height:min(92vh,900px);overflow:auto;background:#111710;border:1px solid #394432;border-radius:25px;padding:18px;box-shadow:0 24px 90px #000c}
+.guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.guide-head h2{margin:4px 0 3px;font-size:21px}.guide-visual{margin:14px 0;border-radius:18px;overflow:hidden;border:1px solid #ffffff12;background:radial-gradient(ellipse at 50% 45%,#26351b,#111710 72%)}
+.guide-visual svg{display:block;width:100%;height:auto;max-height:245px}.guide-pose-labels{display:flex;justify-content:space-around;padding:0 12px 12px;color:#cbd6c2;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.guide-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.guide-tags span{font-size:10px;padding:5px 9px;border-radius:99px;background:#252f20;color:#d9e8cb;border:1px solid #ffffff0d}
+.guide-section{padding:12px 0;border-top:1px solid #ffffff12}.guide-section h3{margin:0 0 7px;color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.guide-section ol,.guide-section ul{padding-left:19px;margin:0;color:#d5ddcf;font-size:12px}.guide-section li{margin:5px 0}.guide-logger{display:grid;grid-template-columns:1fr 1fr;gap:8px}.guide-logger label{font-size:11px;color:var(--muted)}.guide-logger input{margin:4px 0 8px}.guide-actions{display:flex;gap:8px}.guide-actions button{flex:1}
+@media(min-width:700px){#exerciseGuide{align-items:center}.guide-panel{max-height:88vh}}
+
+
+/* KINETRA v1.7 step-by-step photo guide */
+.exercise-photo{margin:12px 0 14px;background:#111811;border:1px solid #303a2d;border-radius:14px;overflow:hidden}.exercise-photo img{display:block;width:100%;max-height:320px;object-fit:cover;object-position:center 45%;background:#0b100b}.exercise-photo figcaption{padding:9px 12px;color:#aab4a5;font-size:11px;line-height:1.45}.photo-step-list{display:grid;gap:8px;margin:10px 0 18px}.photo-step-text{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid #303a2d;border-radius:12px;background:#171d17}.photo-step-text .step-no{min-width:132px;color:#b8ff00;font-size:11px;font-weight:800;letter-spacing:.05em}.photo-step-text p{margin:0;color:#d4ddcf;font-size:12px;line-height:1.5}@media(max-width:560px){.exercise-photo img{max-height:240px}.photo-step-text{display:block}.photo-step-text .step-no{margin-bottom:5px}}
+.photo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.photo-step{min-width:0;background:#171d17;border:1px solid #303a2d;border-radius:14px;overflow:hidden}
+.photo-step img{display:block;width:100%;height:150px;object-fit:cover;background:#0b100b}
+.photo-step .step-copy{padding:10px}
+.photo-step .step-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:#b8ff00}
+.photo-step b{display:block;font-size:13px;margin:4px 0}
+.photo-step p{font-size:11px;line-height:1.45;color:#aab4a5;margin:0}
+.photo-note{font-size:11px;color:#9ba895;margin:0 0 14px}
+@media(max-width:560px){.photo-steps{grid-template-columns:1fr}.photo-step{display:grid;grid-template-columns:112px 1fr}.photo-step img{height:116px}.photo-step .step-copy{align-self:center}}
+
+
+.photo-steps{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0 18px}.photo-step{display:flex;flex-direction:column;background:#171d17;border:1px solid #303a2d;border-radius:14px;overflow:hidden}.photo-step img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:cover;object-position:center;background:#090d09}.photo-step .step-copy{padding:12px 14px}.photo-step .step-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:#b8ff00}.photo-step b{display:block;font-size:14px;margin:5px 0}.photo-step p{font-size:12px;line-height:1.55;color:#d4ddcf;margin:0}.photo-sequence-note{border:1px solid #303a2d;background:#171d17;padding:14px;border-radius:12px;color:#cbd5c5;font-size:13px;line-height:1.55}.photo-disclaimer{color:#aab4a5;margin-top:8px}
+
+
+/* KINETRA v1.9.2 — photo clarity and responsive framing */
+.photo-steps{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important}
+.photo-step img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important;object-position:center!important;background:#090d09!important;image-rendering:auto!important}
+.photo-step .step-copy{padding:12px 14px!important}
+@media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important}.photo-step{display:flex!important;flex-direction:column!important}}
+
+</style>
+</head>
+<body class="auth-pending">
+<div id="authGate" class="visible"><div class="auth-panel"><img class="auth-mark" src="./icon-512.png" alt="KINETRA"><div class="eyebrow">COMMUNITY FITNESS PLATFORM</div><h1>Welcome to KINETRA</h1><p>Masuk dengan akun Google untuk membuka ruang latihan dan progres pribadimu. Data setiap anggota tersimpan terpisah.</p><button id="loginGoogleButton">Masuk dengan Google</button><p id="loginStatus" role="status">Memeriksa koneksi akun...</p></div></div>
+<header><div class="brand"><div class="logo" aria-label="KINETRA logo"></div><div><strong>KINETRA</strong><small>YOUR PERSONAL FITNESS PLATFORM</small></div></div></header>
+<nav class="top-tabs" aria-label="Navigasi utama">
+ <button class="active" data-view="dashboard">⌂ <span>Home</span></button>
+ <button data-view="workout">✚ <span>Workout</span></button>
+ <button data-view="progress">↗ <span>Progress</span></button>
+ <button data-view="nutrition">♡ <span>Nutrition</span></button>
+ <button data-view="settings">⚙ <span>Profile</span></button>
+</nav>
+
+<main>
+<section id="dashboard" class="view active">
+ <div class="home-top">
+  <div class="hello"><img class="avatar" id="homeAvatar" src="./icon.svg" alt="Foto profil"><div><small>WELCOME BACK</small><strong id="homeDisplayName">KINETRA Athlete</strong></div></div>
+  <button class="round-btn" aria-label="Notifikasi">♧</button>
+ </div>
+ <div class="hero"><div class="eyebrow">YOUR ATHLETIC JOURNEY</div><h1>Build your<br>stronger self.</h1><p>Small steps. Strong habits. A better version of you, every week.</p></div>
+ <div class="quick-actions">
+  <button data-view="workout"><span>▶</span> Start workout</button>
+  <button class="secondary" data-view="progress"><span>↗</span> Log progress</button>
+ </div>
+
+ <div class="card ring-card">
+  <div class="ring-layout">
+   <svg class="rings" viewBox="0 0 220 220" role="img" aria-label="Ringkasan target latihan">
+    <circle cx="110" cy="110" r="91" fill="none" stroke="#30372d" stroke-width="11"/>
+    <circle id="strengthRing" cx="110" cy="110" r="91" fill="none" stroke="#b7ff00" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 572" transform="rotate(-90 110 110)"/>
+    <circle cx="110" cy="110" r="70" fill="none" stroke="#30372d" stroke-width="11"/>
+    <circle id="conditioningRing" cx="110" cy="110" r="70" fill="none" stroke="#d45cff" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 110 110)"/>
+    <circle cx="110" cy="110" r="49" fill="none" stroke="#30372d" stroke-width="11"/>
+    <circle id="recoveryRing" cx="110" cy="110" r="49" fill="none" stroke="#d8e8bd" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 308" transform="rotate(-90 110 110)"/>
+    <circle cx="173" cy="44" r="6" fill="#b7ff00"/><circle cx="166" cy="91" r="6" fill="#d45cff"/><circle cx="136" cy="149" r="6" fill="#d8e8bd"/>
+    <text id="ringMainValue" x="110" y="105" text-anchor="middle" fill="#f1f5ed" font-size="25" font-weight="800">0%</text><text x="110" y="124" text-anchor="middle" fill="#98a092" font-size="9">WEEKLY GOAL</text>
+   </svg>
+   <div class="ring-legend">
+    <div class="legend-item"><span class="dot" style="background:#b7ff00"></span><div><b>Strength</b><small id="strengthLegend">0 / 4 strength sessions</small></div></div>
+    <div class="legend-item"><span class="dot" style="background:#d45cff"></span><div><b>Conditioning</b><small id="conditioningLegend">0 / 1 conditioning</small></div></div>
+    <div class="legend-item"><span class="dot" style="background:#d8e8bd"></span><div><b>Recovery</b><small id="recoveryLegend">0 / 4 habits today</small></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card metric"><small>WEIGHT</small><b id="dashWeight">—</b><em>Target 72–74 kg</em></div>
+  <div class="card metric"><small>BODY FAT</small><b id="dashFat">—</b><em>Target 15–17%</em></div>
+  <div class="card metric"><small>SKELETAL MUSCLE</small><b id="dashMuscle">—</b><em>Maintain / build</em></div>
+  <div class="card metric"><small>WORKOUT SESSIONS</small><b id="streak">0</b><em>Sessions completed</em></div>
+ </div>
+ <h2>Weekly activity <span class="tiny">· Your consistency</span></h2>
+ <div class="card">
+  <div class="row"><div><b>Training volume</b><div class="tiny">This week</div></div><span class="pill">ATHLETIC</span></div>
+  <div class="row tiny"><span>WEIGHT TREND</span><span id="weightTrendLabel">Need more measurements</span></div>
+  <svg id="weightChart" class="mini-chart" viewBox="0 0 330 110" preserveAspectRatio="none" aria-label="Grafik tren berat badan">
+   <path d="M0 80 L330 80" stroke="#3a4435" stroke-width="1" stroke-dasharray="4 5"/>
+   <text x="165" y="55" text-anchor="middle" fill="#98a092" font-size="11">Tambahkan pengukuran untuk melihat tren</text>
+  </svg>
+  <div class="row tiny"><span id="weightChartStart">—</span><span id="weightChartEnd">—</span></div>
+ </div>
+ <h2>This week's quest</h2>
+ <div class="card quest-card">
+  <div class="row"><div><div class="tiny">LEVEL 03 · ATHLETE</div><b style="font-size:20px">Consistency Quest</b></div><span class="pill">300 XP</span></div>
+  <div class="quest-track"><span id="weekBar" style="width:0%"></span></div>
+  <div class="row"><small class="muted" id="weekText">0 dari 5 sesi selesai</small><b class="good">Keep going</b></div>
+  <div class="xp-row"><div class="xp-item"><b>160 XP</b><span>ABS</span></div><div class="xp-item"><b>95 XP</b><span>CHEST</span></div><div class="xp-item"><b>70 XP</b><span>GLUTES</span></div><div class="xp-item"><b>180 XP</b><span>CARDIO</span></div><div class="xp-item"><b>100 XP</b><span>BICEPS</span></div></div>
+ </div>
+ <div class="note">Data awal berasal dari pemeriksaan 23 Desember 2026. Pengukuran BIA dapat berfluktuasi karena hidrasi dan waktu pemeriksaan.</div>
+</section>
+
+<section id="workout" class="view">
+ <div class="hero"><div class="eyebrow">Training plan</div><h1>Program latihan</h1><p>Your 5-day athletic split. Start with the reactivation phase and progress with control.</p></div>
+ <div class="row"><h2>Program hari ini</h2><span class="pill">Minggu 1–2: adaptasi</span></div>
+ <div class="two">
+  <button class="secondary daybtn active" data-day="A">Senin · Upper Strength</button><button class="secondary daybtn" data-day="B">Selasa · Lower Strength</button>
+  <button class="secondary daybtn" data-day="C">Rabu · Conditioning</button><button class="secondary daybtn" data-day="D">Kamis · Upper Hypertrophy</button>
+  <button class="secondary daybtn" data-day="E">Jumat · Lower Hypertrophy</button><button class="secondary" id="resetWorkout">Reset checklist</button>
+ </div>
+ <div class="card" id="workoutCard"></div>
+ <div id="exerciseGuide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-panel"><div id="exerciseGuideContent"></div></div></div>
+ <div class="card" id="setLoggerCard">
+  <div class="row"><div><div class="eyebrow">WORKOUT LOGGER</div><h3>Catat beban & repetisi</h3></div><span class="pill">Per set</span></div>
+  <p class="tiny">Catat beban yang benar-benar digunakan dan repetisi yang berhasil diselesaikan. Untuk latihan tanpa beban eksternal, masukkan 0 kg.</p>
+  <label class="field">Pilih latihan<select id="logExercise"></select></label>
+  <div class="two"><label class="field">Beban (kg)<input id="logWeight" type="number" min="0" max="1000" step="0.5" placeholder="Contoh: 20"></label><label class="field">Repetisi<input id="logReps" type="number" min="1" max="100" step="1" placeholder="Contoh: 10"></label></div>
+  <button id="addWorkoutSet" style="width:100%">+ Simpan set</button>
+  <div style="overflow:auto;margin-top:14px"><table><thead><tr><th>Tanggal</th><th>Latihan</th><th>Beban</th><th>Reps</th><th>Set</th></tr></thead><tbody id="setLogRows"><tr><td colspan="5">Belum ada set yang dicatat.</td></tr></tbody></table></div>
+ </div>
+ <div class="card"><h3>Aturan progres</h3><p class="muted">Jika semua set mencapai batas repetisi atas dengan teknik baik dan masih tersisa 2–3 repetisi, naikkan beban sedikit pada sesi berikutnya. Jika pegal berat atau teknik rusak, pertahankan atau kurangi beban.</p><p class="tiny">Istirahat 2–3 menit untuk gerakan utama, 60–120 detik untuk aksesori.</p></div>
+ <div class="card"><h3>Timer istirahat</h3><div class="row"><b id="timerText" style="font-size:28px">01:30</b><div class="actions"><button class="secondary" id="timerStart">Mulai 90 dtk</button><button class="secondary" id="timerReset">Reset</button></div></div></div>
+</section>
+
+<section id="progress" class="view">
+ <div class="hero"><div class="eyebrow">Track the trend</div><h1>Catat progres</h1><p>Ukur dengan kondisi serupa: pagi hari, setelah ke toilet, sebelum makan, dan gunakan alat yang sama jika memungkinkan.</p></div>
+ <div class="grid progress-summary">
+  <div class="card metric"><small>Perubahan berat</small><b id="weightChange">—</b><em>Dari pengukuran pertama</em></div>
+  <div class="card metric"><small>Perubahan body fat</small><b id="fatChange">—</b><em>Dari pengukuran pertama</em></div>
+ </div>
+ <div class="card"><div class="row"><h3>Tren body fat</h3><span class="pill">BIA estimate</span></div>
+  <svg id="fatChart" class="mini-chart" viewBox="0 0 330 110" preserveAspectRatio="none" aria-label="Grafik tren body fat">
+   <text x="165" y="55" text-anchor="middle" fill="#98a092" font-size="11">Tambahkan pengukuran berikutnya</text>
+  </svg>
+ </div>
+
+ <div class="card">
+  <h3>Tambah pengukuran</h3>
+  <div class="two"><label class="field">Tanggal<input type="date" id="mDate"></label><label class="field">Berat (kg)<input type="number" step=".1" id="mWeight" placeholder="78.3"></label></div>
+  <div class="two"><label class="field">Body fat (%)<input type="number" step=".1" id="mFat" placeholder="21.2"></label><label class="field">Lingkar pinggang (cm)<input type="number" step=".1" id="mWaist" placeholder="Opsional"></label></div>
+  <label class="field">Catatan<input id="mNote" placeholder="Energi, tidur, kondisi pengukuran..."></label><button id="saveMeasure" style="width:100%">Simpan pengukuran</button>
+ </div>
+ <div class="card"><div class="row"><h3>Riwayat pengukuran</h3><span class="pill" id="measureCount">0 data</span></div><div style="overflow:auto"><table><thead><tr><th>Tanggal</th><th>Berat</th><th>Lemak</th><th>Pinggang</th></tr></thead><tbody id="measureRows"></tbody></table></div></div>
+ <div class="card">
+  <h3>Wellness harian</h3><p class="tiny">Masukkan data yang benar-benar kamu ukur. Tidak ada angka sensor yang dibuat-buat.</p>
+  <div class="two"><label class="field">Tanggal<input type="date" id="wellDate"></label><label class="field">Langkah<input type="number" min="0" id="wellSteps" placeholder="Contoh: 6500"></label></div>
+  <div class="two"><label class="field">Tidur (jam)<input type="number" min="0" max="24" step=".1" id="wellSleep" placeholder="Contoh: 7.5"></label><label class="field">Air minum (liter)<input type="number" min="0" max="10" step=".1" id="wellWater" placeholder="Contoh: 2.5"></label></div>
+  <button id="saveWellness" style="width:100%">Simpan wellness</button>
+ </div>
+ <div class="card"><h3>Riwayat wellness</h3><div style="overflow:auto"><table><thead><tr><th>Tanggal</th><th>Langkah</th><th>Tidur</th><th>Air</th></tr></thead><tbody id="wellRows"></tbody></table></div></div>
+ <div class="card"><h3>Catat sesi latihan</h3><p class="muted">Selesaikan checklist latihan, lalu simpan sesi agar progres mingguan terhitung.</p><button id="completeSession" style="width:100%">Tandai sesi selesai</button><p class="tiny" id="sessionMsg"></p></div>
+</section>
+
+<section id="nutrition" class="view">
+ <div class="hero"><div class="eyebrow">Fuel your training</div><h1>Nutrisi & pemulihan</h1><p>Defisit kalori moderat, protein cukup, dan makanan yang bisa kamu jalankan konsisten.</p></div>
+ <div class="grid">
+  <div class="card metric"><small>Estimasi BMR alat</small><b>1.761</b><em>kkal/hari, bukan target makan</em></div>
+  <div class="card metric"><small>Protein harian</small><b>125–155 g</b><em>Sasaran awal praktis</em></div>
+ </div>
+ <div class="card"><h3>Kalori awal (perkiraan)</h3><p class="muted">BMR 1.761 kkal. Kebutuhan total harian belum bisa dipastikan tanpa aktivitas harian. Mulai dengan kisaran <b>2.000–2.200 kkal/hari</b> sebagai percobaan 2 minggu, lalu sesuaikan berdasarkan rata-rata berat dan energi. Ini bukan resep medis.</p><div class="note">Jika berat rata-rata tidak turun selama 2–3 minggu, evaluasi porsi, langkah harian, dan pencatatan sebelum mengurangi kalori lagi. Hindari defisit ekstrem.</div></div>
+ <div class="card"><h3>Contoh susunan makan</h3><table><tr><th>Waktu</th><th>Contoh</th></tr><tr><td>Pagi</td><td>Telur, oatmeal/roti, buah</td></tr><tr><td>Siang</td><td>Nasi, ayam/ikan/tempe, sayur</td></tr><tr><td>Selingan</td><td>Yogurt/susu, buah atau tahu/tempe</td></tr><tr><td>Malam</td><td>Nasi/kentang, protein, banyak sayur</td></tr></table><p class="tiny">Protein bisa berasal dari telur, ayam, ikan, susu, tahu, tempe, dan kacang-kacangan. Tidak perlu suplemen untuk memulai.</p></div>
+ <div class="card"><h3>Kebiasaan harian</h3><div id="habitList"></div></div>
+</section>
+
+<section id="settings" class="view">
+ <div class="hero"><div class="eyebrow">Your data, your control</div><h1>Pengaturan & backup</h1><p>Buat akun dengan Google. Setiap anggota memiliki ruang data pribadi yang terpisah; progres hanya dibagikan jika kamu memilihnya.</p></div>
+ <div class="profile-hero">
+  <img class="profile-photo" id="profilePhoto" src="./icon.svg" alt="Foto profil akun">
+  <div class="profile-meta"><div class="eyebrow">KINETRA MEMBER</div><h2 id="profileDisplayName">KINETRA Athlete</h2><p id="profileEmail">Memuat akun...</p><span class="profile-tag" id="profileMemberStatus">MEMBER</span></div>
+ </div>
+ <div class="card"><div class="row"><h3>Informasi akun</h3><span class="pill" id="cloudBadge">Memeriksa</span></div>
+  <div class="account-detail"><span>Nama akun</span><span id="profileNameDetail">—</span></div>
+  <div class="account-detail"><span>Email Google</span><span id="profileEmailDetail">—</span></div>
+  <div class="account-detail"><span>Status sinkronisasi</span><span id="cloudStatus">Menunggu autentikasi</span></div>
+  <p class="tiny" id="cloudLastSync">Belum ada sinkronisasi cloud.</p>
+ </div>
+ <div class="card"><h3>Profil & target latihan</h3><div class="two"><label class="field">Usia<input value="Belum diatur" disabled></label><label class="field">Tinggi<input value="Belum diatur" disabled></label></div><div class="two"><label class="field">Target berat<input value="Atur di pengembangan berikutnya" disabled></label><label class="field">Target body fat<input value="Atur di pengembangan berikutnya" disabled></label></div><p class="tiny">Informasi tubuh dan target dapat kamu lengkapi sendiri. Data tidak dibagikan otomatis kepada anggota lain.</p></div>
+ <div class="card" id="cloudAccountCard"><h3>Kelola akun</h3><p class="muted">Akun Google digunakan untuk menjaga data latihan dan progres tetap berada di ruang pribadi milikmu.</p>
+  <div class="profile-actions"><button class="danger" id="profileSignOut">Keluar dari KINETRA</button><button class="secondary hidden" id="googleSignIn">Masuk dengan Google</button><button class="secondary hidden" id="googleSignOut">Keluar</button></div>
+  <p class="tiny">Setelah keluar, aplikasi akan kembali ke halaman login. Data cloud tetap tersimpan dan dapat diakses kembali setelah masuk dengan akun yang sama.</p>
+  <p class="tiny">Akses komunitas menggunakan tautan aplikasi. Setiap akun hanya dapat membaca dan mengubah datanya sendiri.</p>
+ </div>
+
+ <div class="card"><h3>Backup data</h3><p class="muted">Ekspor data secara berkala agar tidak hilang jika browser dibersihkan atau perangkat berganti.</p><div class="actions"><button id="exportData">Ekspor backup</button><button class="secondary" id="importBtn">Impor backup</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></div>
+ <div class="card"><h3>Privasi & instalasi</h3><p class="muted">Aplikasi berjalan offline setelah pertama kali dibuka melalui hosting HTTPS. Untuk instalasi, buka menu browser lalu pilih “Tambahkan ke layar utama” atau “Install app”.</p><button class="secondary" id="installBtn">Petunjuk instalasi</button></div>
+ <div class="card"><h3>Reset seluruh data</h3><p class="tiny">Menghapus riwayat pengukuran, sesi latihan, dan checklist dari browser ini.</p><button class="danger" id="clearData">Hapus data lokal</button></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="active" data-view="dashboard">⌂<br>Home</button><button data-view="workout">✚<br>Workout</button><button data-view="progress">↗<br>Progress</button><button data-view="nutrition">♡<br>Nutrition</button><button data-view="settings">⚙<br>Profile</button>
+</nav>
+<div id="toast"></div>
+<script src="./app.js"></script>
+<script type="module" src="./firebase-sync.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+      reg.update().catch(() => {});
+    } catch (err) {
+      console.warn("PWA offline cache registration failed", err);
+    }
+  });
+}
+</script>
+
+
+<style id="kinetra-v1-9-4-full-photo-frame">
+/* Preserve the complete source photograph: no forced crop, zoom, or fixed aspect ratio. */
+.photo-steps{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
+.photo-step img{
+ display:block!important;width:100%!important;height:auto!important;max-height:none!important;
+ aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;
+ transform:none!important;image-rendering:auto!important;background:#090d09!important;
+}
+.photo-step .step-copy{padding:12px 14px!important}
+</style>
+
+</body></html>
+<style id="kinetra-photo-natural-v193">
+.photo-step img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/3!important;object-fit:contain!important;object-position:center!important;background:#090d09!important;transform:none!important}
+.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important}
+.photo-steps{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+@media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important}}
+</style>
