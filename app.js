@@ -1,13 +1,13 @@
 const BASE_KEY="kinetra-data-v1";
-const initial={measurements:[],sessions:[],checks:{},habits:{},wellness:[],workoutLogs:[]};
+const initial={measurements:[],sessions:[],checks:{},habits:{},wellness:[],workoutLogs:[],gymProfile:{location:"kedungbadak",unavailable:[]}};
 let activeUid="local",KEY=BASE_KEY+"-local",data=load(),day="A",timer=null,seconds=90;
-function load(){try{const x={...initial,...JSON.parse(localStorage.getItem(KEY)||"{}")};x.wellness=x.wellness||[];x.workoutLogs=x.workoutLogs||[];return x}catch{return structuredClone(initial)}}
+function load(){try{const x={...initial,...JSON.parse(localStorage.getItem(KEY)||"{}")};x.wellness=x.wellness||[];x.workoutLogs=x.workoutLogs||[];x.gymProfile=x.gymProfile||{location:"kedungbadak",unavailable:[]};return x}catch{return structuredClone(initial)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render();window.CepiCloud?.queueSync(data)}
 function switchAccountScope(uid){
  const nextUid=uid||"local";
  if(nextUid===activeUid)return;
  activeUid=nextUid;KEY=BASE_KEY+"-"+nextUid;
- data=load();render();
+ data=load();render();renderGymProfile();
  const label=document.getElementById("cloudStatus");
  if(label && !uid) label.textContent="Mode lokal. Masuk dengan Google untuk menyimpan data privat di cloud.";
 }
@@ -120,7 +120,47 @@ function photoStepSequence(guide, name){
  return `<section class="photo-guide"><div class="eyebrow">STEP-BY-STEP PHOTO GUIDE · ${name}</div><div class="photo-steps">${steps.slice(0,3).map((step,i)=>`<article class="photo-step"><img src="./assets/steps/${photoKey}-step${i+1}.jpg" alt="${name} tahap ${i+1}" loading="lazy"><div class="step-copy"><div class="step-no">${labels[i]}</div><b>${['Persiapan posisi','Lakukan gerakan','Kembali dengan kontrol'][i]}</b><p>${step}</p></div></article>`).join('')}</div><p class="tiny photo-disclaimer">Foto adalah panduan visual bertahap. Sesuaikan rentang gerak dengan kemampuan dan alat yang digunakan.</p></section>`;
 }
 
-function openExerciseGuide(index){const item=plans[day].items[index];if(!item)return;const guide=profileFor(item[0]);const prior=(data.workoutLogs||[]).filter(x=>x.day===day&&x.exercise===item[0]);const last=prior.at(-1);document.getElementById('exerciseGuideContent').innerHTML=`<div class="guide-head"><div><div class="eyebrow">EXERCISE GUIDE · ${day}</div><h2 id="guideTitle">${item[0]}</h2><div class="tiny">Target ${item[1]} · ${item[2]}</div></div><button class="secondary" id="closeExerciseGuide" aria-label="Tutup">✕</button></div>${exerciseMedia(item[0],guide)}${photoStepSequence(guide,item[0])}<div class="guide-tags"><span>Otot: ${guide.muscles}</span><span>Program ${plans[day].name}</span></div><div class="guide-section"><h3>1 · Persiapan</h3><p class="tiny">${guide.setup}</p></div><div class="guide-section"><h3>2 · Teknik gerakan</h3><ol>${guide.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="guide-section"><h3>3 · Pernapasan</h3><p class="tiny">${guide.breath}</p></div><div class="guide-section"><h3>4 · Hindari kesalahan ini</h3><p class="tiny">${guide.mistakes}</p></div><div class="guide-section"><h3>Catat set latihan ini</h3><div class="tiny">${last?`Catatan terakhir: ${last.weight} kg × ${last.reps} reps (${last.date})`:'Belum ada catatan untuk gerakan ini.'}</div><div class="guide-logger"><label>Beban (kg)<input id="guideWeight" type="number" min="0" max="1000" step="0.5" placeholder="Contoh 20" value="${last?.weight??''}"></label><label>Repetisi<input id="guideReps" type="number" min="1" max="100" placeholder="Contoh 10"></label></div><div class="guide-actions"><button id="guideSaveSet">Simpan set</button><button class="secondary" id="guideDone">Tutup panduan</button></div></div><p class="tiny">Gunakan beban yang memungkinkan teknik tetap rapi. Hentikan gerakan jika muncul nyeri tajam, pusing, atau sesak yang tidak biasa. Foto adalah referensi visual; variasi alat dan proporsi tubuh dapat berbeda. Minta koreksi pelatih bila belum yakin.</p>`;
+const gymEquipment={
+ freeweights:{label:'Free weights',items:'Barbell, dumbbell, EZ-bar, kettlebell, bench, squat rack'},
+ cable:{label:'Cable & pulley',items:'Cable crossover, pulley, lat-pulldown attachment, rope dan handle'},
+ machines:{label:'Mesin strength',items:'Chest press, row, leg press, leg extension, leg curl, calf machine'},
+ cardio:{label:'Cardio',items:'Treadmill, stationary bike, elliptical'},
+ functional:{label:'Functional area',items:'Battle rope, sled, plyo box, mat dan ruang gerak'}
+};
+const exerciseEquipmentRules=[
+ {test:/barbell bench press|chest press|incline dumbbell press|dumbbell shoulder press|dumbbell lateral raise|dumbbell curl|hammer curl|bulgarian split squat|farmer carry|romanian deadlift|back squat|hip thrust/i,need:['freeweights'],alt:'Jika barbell/dumbbell tidak tersedia, pilih mesin dengan pola gerak dan otot sasaran yang sama; sesuaikan beban dan rentang gerak.'},
+ {test:/chest-supported row/i,need:['freeweights','machines'],alt:'Alternatif: seated row machine atau dumbbell row dengan dada tersangga; pilih variasi yang menjaga torso stabil.'},
+ {test:/back squat \/ hack squat|hack squat/i,need:['freeweights','machines'],alt:'Jika rack tidak tersedia, gunakan hack squat atau leg press dengan kedalaman yang dapat dikontrol.'},
+ {test:/cable|seated cable row|lat pulldown|pallof|rope pressdown|triceps pressdown/i,need:['cable'],alt:'Alternatif: gunakan mesin row/pulldown atau dumbbell dengan pola gerak dan otot sasaran serupa.'},
+ {test:/machine chest press|reverse pec deck|leg press|leg extension|leg curl|calf raise|seated calf raise/i,need:['machines'],alt:'Alternatif: gunakan dumbbell/barbell dengan pola gerak dan otot sasaran serupa, atau mesin sejenis yang tersedia.'},
+ {test:/leg press|leg extension|leg curl|calf raise|hack squat|machine chest press|reverse pec deck/i,need:['machines'],alt:'Alternatif: gunakan variasi dumbbell/barbell yang melatih pola gerak dan otot sasaran serupa.'},
+ {test:/zone 2|treadmill|bike|incline walk/i,need:['cardio'],alt:'Alternatif: pilih treadmill, sepeda statis, atau elliptical yang tersedia; pertahankan intensitas Zone 2.'},
+ {test:/sled|battle rope|box jump|mountain climber|burpee|mobility|dead bug|side plank/i,need:['functional'],alt:'Alternatif: gunakan mat dan ruang lantai untuk gerakan bodyweight; ganti sled/rope dengan incline walk atau interval sepeda.'}
+];
+function equipmentForExercise(name){
+ const rule=exerciseEquipmentRules.find(x=>x.test.test(name));
+ if(!rule)return {need:['freeweights'],alt:'Pilih alat yang tersedia dengan pola gerak dan otot sasaran yang sama.'};
+ return {need:rule.need,alt:rule.alt};
+}
+function gymLocationLabel(){return data.gymProfile?.location==='bangbarung'?'Willfitness Bangbarung · Bogor Utara (lokasi rencana)':'Willfitness Bogor · Kedungbadak'}
+function renderGymProfile(){
+ const profile=data.gymProfile||(data.gymProfile={location:'kedungbadak',unavailable:[]});
+ const loc=document.getElementById('gymLocation');if(loc)loc.value=profile.location||'kedungbadak';
+ document.querySelectorAll('[data-equip-unavailable]').forEach(c=>c.checked=(profile.unavailable||[]).includes(c.dataset.equipUnavailable));
+ const status=document.getElementById('gymProfileStatus');if(status){const missing=(profile.unavailable||[]).map(k=>gymEquipment[k]?.label||k);status.textContent=missing.length?'Kategori ditandai tidak tersedia: '+missing.join(', ')+'. Alternatif akan ditampilkan pada panduan latihan.':'Semua kategori acuan dianggap tersedia; sesuaikan jika ada alat yang tidak bisa digunakan.'}
+}
+function bindGymProfile(){
+ const loc=document.getElementById('gymLocation');if(loc)loc.onchange=()=>{data.gymProfile=data.gymProfile||{unavailable:[]};data.gymProfile.location=loc.value;save();renderGymProfile();toast('Lokasi gym disimpan')};
+ document.querySelectorAll('[data-equip-unavailable]').forEach(c=>c.onchange=()=>{data.gymProfile=data.gymProfile||{location:'kedungbadak',unavailable:[]};const set=new Set(data.gymProfile.unavailable||[]);c.checked?set.add(c.dataset.equipUnavailable):set.delete(c.dataset.equipUnavailable);data.gymProfile.unavailable=[...set];save();renderGymProfile();renderWorkout();toast('Profil peralatan diperbarui')});
+}
+function equipmentGuideMarkup(name){
+ const info=equipmentForExercise(name),unavailable=data.gymProfile?.unavailable||[],needed=info.need;
+ const available=needed.filter(k=>!unavailable.includes(k)),missing=needed.filter(k=>unavailable.includes(k));
+ const chips=needed.map(k=>`<span class="equipment-chip">${gymEquipment[k].label}</span>`).join('');
+ return `<section class="gym-equipment-note"><div class="eyebrow">WILLFITNESS EQUIPMENT MATCH</div><strong>${gymLocationLabel()}</strong><div>${chips}</div>${missing.length?`<p class="tiny"><b>Alat ditandai tidak tersedia:</b> ${missing.map(k=>gymEquipment[k].label).join(', ')}</p><p class="tiny"><b>Alternatif:</b> ${info.alt}</p>`:`<p class="tiny">Kategori alat utama sesuai dengan profil peralatan yang dipilih. Pastikan unit spesifik tersedia sebelum memulai.</p>`}</section>`;
+}
+
+function openExerciseGuide(index){const item=plans[day].items[index];if(!item)return;const guide=profileFor(item[0]);const prior=(data.workoutLogs||[]).filter(x=>x.day===day&&x.exercise===item[0]);const last=prior.at(-1);document.getElementById('exerciseGuideContent').innerHTML=`<div class="guide-head"><div><div class="eyebrow">EXERCISE GUIDE · ${day}</div><h2 id="guideTitle">${item[0]}</h2><div class="tiny">Target ${item[1]} · ${item[2]}</div></div><button class="secondary" id="closeExerciseGuide" aria-label="Tutup">✕</button></div>${exerciseMedia(item[0],guide)}${photoStepSequence(guide,item[0])}${equipmentGuideMarkup(item[0])}<div class="guide-tags"><span>Otot: ${guide.muscles}</span><span>Program ${plans[day].name}</span></div><div class="guide-section"><h3>1 · Persiapan</h3><p class="tiny">${guide.setup}</p></div><div class="guide-section"><h3>2 · Teknik gerakan</h3><ol>${guide.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="guide-section"><h3>3 · Pernapasan</h3><p class="tiny">${guide.breath}</p></div><div class="guide-section"><h3>4 · Hindari kesalahan ini</h3><p class="tiny">${guide.mistakes}</p></div><div class="guide-section"><h3>Catat set latihan ini</h3><div class="tiny">${last?`Catatan terakhir: ${last.weight} kg × ${last.reps} reps (${last.date})`:'Belum ada catatan untuk gerakan ini.'}</div><div class="guide-logger"><label>Beban (kg)<input id="guideWeight" type="number" min="0" max="1000" step="0.5" placeholder="Contoh 20" value="${last?.weight??''}"></label><label>Repetisi<input id="guideReps" type="number" min="1" max="100" placeholder="Contoh 10"></label></div><div class="guide-actions"><button id="guideSaveSet">Simpan set</button><button class="secondary" id="guideDone">Tutup panduan</button></div></div><p class="tiny">Gunakan beban yang memungkinkan teknik tetap rapi. Hentikan gerakan jika muncul nyeri tajam, pusing, atau sesak yang tidak biasa. Foto adalah referensi visual; variasi alat dan proporsi tubuh dapat berbeda. Minta koreksi pelatih bila belum yakin.</p>`;
  document.getElementById('exerciseGuide').classList.add('visible');document.getElementById('closeExerciseGuide').onclick=closeExerciseGuide;document.getElementById('guideDone').onclick=closeExerciseGuide;document.getElementById('guideSaveSet').onclick=()=>{document.getElementById('logExercise').value=String(index);document.getElementById('logWeight').value=document.getElementById('guideWeight').value;document.getElementById('logReps').value=document.getElementById('guideReps').value;addWorkoutSet();};}
 function closeExerciseGuide(){document.getElementById('exerciseGuide').classList.remove('visible')}
 function renderWorkout(){let p=plans[day],checks=data.checks[day]||[];document.getElementById("workoutCard").innerHTML=`<div class="row"><div><div class="eyebrow">TODAY'S SESSION</div><h3>${p.name}</h3><small class="muted">${p.focus}</small></div><span class="pill">${checks.filter(Boolean).length}/${p.items.length} DONE</span></div><p class="tiny">Pemanasan 5–8 menit. Ketuk nama latihan untuk membuka video demonstrasi dan panduan teknik.</p>`+p.items.map((it,i)=>`<div class="exercise-row"><input class="exercise-check" type="checkbox" data-ex="${i}" aria-label="Tandai ${it[0]} selesai" ${checks[i]?"checked":""}><button class="exercise-open" type="button" data-open-ex="${i}"><span class="exercise-thumb">${String(i+1).padStart(2,"0")}</span><span class="exercise-copy"><b>${it[0]}</b><small>${it[1]} · ${it[2]}</small></span><span class="exercise-play">›</span></button></div>`).join("")+`<p class="tiny">Re-entry: minggu 1–2 gunakan 1–2 set dan RIR 4; minggu 3–4 gunakan 2 set dan RIR 3; mulai minggu 5 tingkatkan bertahap sesuai pemulihan.</p>`;
@@ -221,10 +261,10 @@ document.getElementById("timerStart").onclick=()=>{if(timer){clearInterval(timer
 document.getElementById("timerReset").onclick=()=>{clearInterval(timer);timer=null;seconds=90;timerDraw();document.getElementById("timerStart").textContent="Mulai 90 dtk"};
 document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kinetra-backup-"+todayKey()+".json";a.click();URL.revokeObjectURL(a.href)};
 document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
-document.getElementById("importFile").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.measurements||!x.sessions)throw Error();data={...initial,...x,wellness:x.wellness||[]};save();toast("Backup berhasil diimpor")}catch{toast("File backup tidak valid")}};
+document.getElementById("importFile").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.measurements||!x.sessions)throw Error();data={...initial,...x,wellness:x.wellness||[],gymProfile:x.gymProfile||{location:"kedungbadak",unavailable:[]}};save();toast("Backup berhasil diimpor")}catch{toast("File backup tidak valid")}};
 document.getElementById("clearData").onclick=()=>{if(confirm("Hapus semua data lokal Cepi Body Transformation?")){data=structuredClone(initial);save();toast("Data lokal dihapus")}};
 document.getElementById("installBtn").onclick=()=>alert("Android Chrome: buka menu ⋮ lalu pilih Install app atau Tambahkan ke layar utama. iPhone Safari: tekan Share lalu Add to Home Screen. Aplikasi harus dibuka dari alamat HTTPS.");
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-window.CepiApp={getData:()=>structuredClone(data),replaceData:(next)=>{data={...initial,...next,wellness:next.wellness||[]};localStorage.setItem(KEY,JSON.stringify(data));render()},switchAccountScope};
-render();timerDraw();
+window.CepiApp={getData:()=>structuredClone(data),replaceData:(next)=>{data={...initial,...next,wellness:next.wellness||[],gymProfile:next.gymProfile||{location:"kedungbadak",unavailable:[]}};localStorage.setItem(KEY,JSON.stringify(data));render();renderGymProfile()},switchAccountScope};
+render();renderGymProfile();bindGymProfile();timerDraw();
 document.getElementById('exerciseGuide')?.addEventListener('click',e=>{if(e.target.id==='exerciseGuide')closeExerciseGuide()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExerciseGuide()});

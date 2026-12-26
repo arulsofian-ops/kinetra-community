@@ -112,27 +112,6 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 .photo-step .step-copy{padding:12px 14px!important}
 @media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important}.photo-step{display:flex!important;flex-direction:column!important}}
 
-
-/* KINETRA v2.1 — natural full-frame photo rendering */
-.photo-steps{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
-.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
-.photo-step img{
- display:block!important;
- width:100%!important;
- height:auto!important;
- max-height:clamp(240px,62vw,560px)!important;
- aspect-ratio:auto!important;
- object-fit:contain!important;
- object-position:center center!important;
- background:#090d09!important;
- image-rendering:auto!important;
-}
-.photo-step .step-copy{padding:12px 14px!important}
-@media(min-width:760px){
- .photo-step img{max-height:560px!important}
-}
-.exercise-photo img{width:100%!important;height:auto!important;max-height:560px!important;object-fit:contain!important;object-position:center!important}
-
 </style>
 
 <style id="kinetra-v2-photo-natural-layout">
@@ -144,28 +123,12 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 .photo-step .step-no{display:block!important}
 .photo-step p{overflow-wrap:anywhere}
 @media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}.photo-step{display:flex!important;flex-direction:column!important}}
-
-/* KINETRA v2.1 — natural full-frame photo rendering */
-.photo-steps{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
-.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
-.photo-step img{
- display:block!important;
- width:100%!important;
- height:auto!important;
- max-height:clamp(240px,62vw,560px)!important;
- aspect-ratio:auto!important;
- object-fit:contain!important;
- object-position:center center!important;
- background:#090d09!important;
- image-rendering:auto!important;
-}
-.photo-step .step-copy{padding:12px 14px!important}
-@media(min-width:760px){
- .photo-step img{max-height:560px!important}
-}
-.exercise-photo img{width:100%!important;height:auto!important;max-height:560px!important;object-fit:contain!important;object-position:center!important}
-
 </style>
+
+<style id="kinetra-willfitness-equipment-mode">
+.gym-profile-card{margin:14px 0 18px!important}.equipment-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.equipment-check-grid label{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line,#30392e);border-radius:12px;background:rgba(255,255,255,.025);font-size:12px;line-height:1.45}.equipment-check-grid input{accent-color:#b7ff00;flex:0 0 auto;margin-top:2px}.gym-equipment-note{padding:12px;border:1px solid rgba(183,255,0,.22);border-radius:12px;background:rgba(183,255,0,.045);margin:12px 0}.gym-equipment-note strong{color:#b7ff00}.gym-equipment-note ul{margin:8px 0 0;padding-left:18px}.gym-equipment-note li{margin:4px 0;font-size:12px;color:#d8dfd2}.equipment-chip{display:inline-block;margin:3px 4px 3px 0;padding:5px 8px;border-radius:99px;background:#20291d;border:1px solid #39452d;font-size:11px;color:#e8f4d9}@media(max-width:560px){.equipment-check-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body class="auth-pending">
 <div id="authGate" class="visible"><div class="auth-panel"><img class="auth-mark" src="./icon-512.png" alt="KINETRA"><div class="eyebrow">COMMUNITY FITNESS PLATFORM</div><h1>Welcome to KINETRA</h1><p>Masuk dengan akun Google untuk membuka ruang latihan dan progres pribadimu. Data setiap anggota tersimpan terpisah.</p><button id="loginGoogleButton">Masuk dengan Google</button><p id="loginStatus" role="status">Memeriksa koneksi akun...</p></div></div>
@@ -236,7 +199,20 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 </section>
 
 <section id="workout" class="view">
- <div class="hero"><div class="eyebrow">Training plan</div><h1>Program latihan</h1><p>Your 5-day athletic split. Start with the reactivation phase and progress with control.</p></div>
+ <div class="hero"><div class="eyebrow">Training plan</div><h1>Program latihan</h1><p>Program A–E disusun dengan acuan kategori peralatan Willfitness Indonesia. Pilih lokasi dan tandai kategori alat yang tidak tersedia saat kunjungan.</p></div>
+ <section class="card gym-profile-card" aria-labelledby="gymProfileTitle">
+  <div class="row"><div><div class="eyebrow">WILLFITNESS EQUIPMENT PROFILE</div><h3 id="gymProfileTitle">Sesuaikan dengan lokasi gym</h3></div><span class="pill">KINETRA Gym Mode</span></div>
+  <label class="field">Lokasi latihan<select id="gymLocation"><option value="kedungbadak">Willfitness Bogor · Sholeh Iskandar, Kedungbadak</option><option value="bangbarung">Willfitness Bangbarung · Bogor Utara (segera hadir)</option></select></label>
+  <p class="tiny">Acuan kategori alat: free weights, cable, mesin strength, cardio, dan functional area. Ketersediaan unit dapat berbeda; tandai kategori yang sedang tidak tersedia agar KINETRA menampilkan alternatif.</p>
+  <div class="equipment-check-grid" id="gymEquipmentChecks">
+   <label><input type="checkbox" data-equip-unavailable="freeweights"> Free weights (barbell, dumbbell, bench, rack)</label>
+   <label><input type="checkbox" data-equip-unavailable="cable"> Cable & pulley</label>
+   <label><input type="checkbox" data-equip-unavailable="machines"> Mesin strength (press, leg, row)</label>
+   <label><input type="checkbox" data-equip-unavailable="cardio"> Cardio (treadmill, bike, elliptical)</label>
+   <label><input type="checkbox" data-equip-unavailable="functional"> Functional area (rope, sled, box)</label>
+  </div>
+  <div class="tiny" id="gymProfileStatus" role="status">Profil alat tersimpan pada akun ini.</div>
+ </section>
  <div class="row"><h2>Program hari ini</h2><span class="pill">Minggu 1–2: adaptasi</span></div>
  <div class="two">
   <button class="secondary daybtn active" data-day="A">Senin · Upper Strength</button><button class="secondary daybtn" data-day="B">Selasa · Lower Strength</button>
