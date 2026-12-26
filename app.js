@@ -1,7 +1,7 @@
 const BASE_KEY="kinetra-data-v1";
-const initial={measurements:[],sessions:[],checks:{},habits:{},wellness:[],workoutLogs:[],gymProfile:{location:"kedungbadak",unavailable:[]}};
+const initial={measurements:[],sessions:[],checks:{},habits:{},wellness:[],workoutLogs:[]};
 let activeUid="local",KEY=BASE_KEY+"-local",data=load(),day="A",timer=null,seconds=90;
-function load(){try{const x={...initial,...JSON.parse(localStorage.getItem(KEY)||"{}")};x.wellness=x.wellness||[];x.workoutLogs=x.workoutLogs||[];x.gymProfile=x.gymProfile||{location:"kedungbadak",unavailable:[]};return x}catch{return structuredClone(initial)}}
+function load(){try{const x={...initial,...JSON.parse(localStorage.getItem(KEY)||"{}")};x.wellness=x.wellness||[];x.workoutLogs=x.workoutLogs||[];return x}catch{return structuredClone(initial)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render();window.CepiCloud?.queueSync(data)}
 function switchAccountScope(uid){
  const nextUid=uid||"local";
@@ -14,43 +14,43 @@ function switchAccountScope(uid){
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200)}
 const plans={
  A:{name:"Upper Body Strength",focus:"Dada • Punggung • Bahu • Lengan",items:[
- ["Dumbbell floor press","3 × 6–10","Berbaring di mat; RIR 2–3"],
- ["One-arm dumbbell row","3 × 8–10 tiap sisi","Topang tangan pada bangku; torso stabil"],
- ["Dumbbell pullover","2 × 10–12","Rentang bahu nyaman; rusuk tetap terkunci"],
- ["Standing dumbbell shoulder press","2 × 8–10","Berdiri stabil; jangan melengkung berlebihan"],
- ["Dumbbell lateral raise","2 × 12–15","Beban ringan; angkat sampai sekitar tinggi bahu"],
- ["Lying dumbbell triceps extension","2 × 10–12","Siku stabil; turunkan dumbbell di sisi kepala"],
- ["Dumbbell biceps curl","2 × 10–12","Hindari ayunan badan"]]},
- B:{name:"Lower Body Strength",focus:"Squat • Hinge • Unilateral • Core",items:[
- ["Dumbbell goblet squat","3 × 8–10","Pegang satu dumbbell di depan dada; lutut mengikuti arah jari kaki"],
- ["Dumbbell Romanian deadlift","3 × 8–10","Pinggul ke belakang; beban dekat paha dan tulang kering"],
- ["Dumbbell reverse lunge","2 × 8 tiap kaki","Langkah ke belakang; jaga keseimbangan"],
- ["Dumbbell split squat","2 × 8 tiap kaki","Kedua kaki tetap di lantai; gunakan pegangan bila perlu"],
- ["Standing dumbbell calf raise","3 × 12–15","Pegang dumbbell ringan; naik dan turun penuh secara terkontrol"],
- ["Dead bug","2 × 8 tiap sisi","Jaga pinggang dan tulang rusuk stabil"]]},
- C:{name:"Athletic Conditioning",focus:"Cycling • Cardio • Functional • Core",items:[
- ["Stationary cycling","20–30 menit","Mulai ringan; intensitas sedang dan stabil"],
- ["Cardio area intervals","8–12 menit","Pilih alat kardio yang tersedia; 1 menit sedang, 1 menit ringan"],
- ["Heavy bag boxing intervals","6 × 1 menit","Pukulan terkontrol; istirahat 45–60 detik"],
- ["Bodyweight squat to reach","2 × 12","Duduk ke squat nyaman lalu raih tangan ke atas"],
- ["Mountain climber","3 × 20–30 detik","Badan stabil; pilih tempo yang bisa dikontrol"],
- ["Pilates mat mobility flow","6–8 menit","Gerak perlahan, napas teratur, tanpa memaksa rentang"]]},
+ ["Chest Press Machine","3 × 6–10","Atur kursi; dorong tanpa mengunci siku keras"],
+ ["One-Arm Dumbbell Row","3 × 8–10 tiap sisi","Topang pada flat/incline bench; torso stabil"],
+ ["Incline Dumbbell Press","3 × 8–10","Gunakan incline bench; turunkan ke sisi dada atas"],
+ ["Lat Pulldown (Cable Machine)","3 × 8–10","Gunakan pulley atas dan bar attachment; tarik ke dada depan"],
+ ["Shoulder Press Machine","2 × 8–10","Sesuaikan kursi agar handle sejajar bahu"],
+ ["Cable Triceps Pressdown","2 × 10–12","Pulley atas; siku tetap dekat badan"],
+ ["Dumbbell Biceps Curl","2 × 10–12","Siku dekat badan; hindari ayunan"]]},
+ B:{name:"Lower Body Strength",focus:"Quadriceps • Hamstrings • Glutes • Calves",items:[
+ ["Hack Squat Machine","3 × 6–10","Atur bahu pada pad; lutut searah jari kaki"],
+ ["Leg Press Machine","3 × 8–10","Punggung dan panggul tetap menempel pada sandaran"],
+ ["Barbell Romanian Deadlift","3 × 8–10","Bar dekat paha; gerakkan pinggul ke belakang"],
+ ["Dumbbell Step-Up","2 × 8 tiap kaki","Gunakan bench/step kokoh; dorong melalui kaki yang berada di atas"],
+ ["Dumbbell Reverse Lunge","2 × 8 tiap kaki","Langkah ke belakang; jaga lutut depan stabil"],
+ ["Barbell Hip Thrust","3 × 8–10","Punggung atas di bench; gunakan bantalan bar"],
+ ["Dumbbell Standing Calf Raise","3 × 12–15","Turunkan tumit penuh lalu naik tanpa memantul"]]},
+ C:{name:"Conditioning & Athletic Performance",focus:"Treadmill • Bike • Stair Climber • Functional • Core",items:[
+ ["Treadmill Incline Walk Intervals","15–20 menit","2 menit ringan + 1 menit cepat; ulangi sesuai kemampuan"],
+ ["Stationary Bike Intervals","10–15 menit","1 menit sedang + 1 menit ringan; kayuh stabil"],
+ ["Stairmaster Intervals","8–12 menit","Mulai pelan; naikkan level bertahap tanpa menggantung pada handle"],
+ ["Kettlebell Swing","3 × 12–15","Hip hinge; dorongan berasal dari pinggul, bukan lengan"],
+ ["TRX Body Row","3 × 10–12","Atur kemiringan tubuh; badan tetap satu garis"],
+ ["BOSU Plank Hold","3 × 20–30 detik","Tangan/lengan pada BOSU; panggul dan rusuk stabil"]]},
  D:{name:"Upper Body Hypertrophy",focus:"Dada • Punggung • Delts • Arms",items:[
- ["Dumbbell squeeze press","3 × 10–12","Berbaring di mat; rapatkan dumbbell dengan tekanan ringan"],
- ["Bent-over dumbbell row","3 × 8–12","Hip hinge; punggung netral dan siku menuju pinggul"],
- ["Push-up","2 × 8–15","Tubuh satu garis; gunakan lutut atau elevasi jika perlu"],
- ["Dumbbell Arnold press","2 × 10–12","Rotasi nyaman; jangan memaksa bahu"],
- ["Dumbbell rear delt fly","2 × 12–15","Condong dari pinggul; beban ringan dan terkontrol"],
- ["Hammer curl","2 × 10–12","Pegangan netral; siku dekat badan"],
- ["Overhead dumbbell triceps extension","2 × 10–12","Satu dumbbell; siku mengarah ke depan dan stabil"]]},
- E:{name:"Lower Body Hypertrophy",focus:"Quads • Glutes • Hamstrings • Calves",items:[
- ["Bulgarian split squat","2 × 8–10 tiap kaki","Kaki belakang di bangku/step yang stabil; gunakan beban sesuai kontrol"],
- ["Dumbbell glute bridge","3 × 10–12","Berbaring di mat; letakkan dumbbell dengan bantalan di pinggul"],
- ["Dumbbell sumo squat","3 × 10–12","Kaki lebih lebar; lutut mengikuti arah jari kaki"],
- ["Single-leg dumbbell Romanian deadlift","2 × 8 tiap kaki","Pinggul tetap sejajar; gunakan pegangan bila perlu"],
- ["Glute bridge","2 × 12–15","Punggung di mat; kencangkan glute tanpa melengkungkan pinggang"],
- ["Standing calf raise","3 × 12–15","Gunakan berat badan atau dumbbell; gerak penuh"],
- ["Side plank","2 × 20–30 detik tiap sisi","Siku di bawah bahu; pinggul tidak turun"]]}
+ ["Incline Chest Press Machine","3 × 10–12","Atur kursi dan handle pada garis dada atas"],
+ ["Seated Cable Row","3 × 10–12","Pulley rendah; tarik handle ke arah perut"],
+ ["Cable Chest Fly","2 × 12–15","Pulley setinggi dada; rentang nyaman, siku lunak"],
+ ["Wide-Grip Lat Pulldown (Cable)","2 × 10–12","Tarik bar ke dada depan; jangan ke belakang leher"],
+ ["Machine Shoulder Press","2 × 10–12","Punggung menempel sandaran; hindari lengkung pinggang"],
+ ["Cable Lateral Raise","2 × 12–15","Pulley rendah; angkat sampai sekitar tinggi bahu"],
+ ["Dumbbell Hammer Curl","2 × 10–12","Pegangan netral; siku tidak bergerak maju"]]},
+ E:{name:"Lower Body Hypertrophy",focus:"Quadriceps • Glutes • Hamstrings • Calves",items:[
+ ["Leg Press (Glute-Bias Stance)","3 × 10–12","Letakkan kaki sedikit lebih tinggi; jangan mengangkat panggul"],
+ ["Hack Squat Machine (Controlled Reps)","2 × 10–12","Gunakan beban moderat dan kedalaman yang stabil"],
+ ["Dumbbell Walking Lunge","2 × 10 langkah tiap kaki","Langkah terkontrol; torso tegak dan lutut mengikuti jari kaki"],
+ ["Dumbbell Romanian Deadlift","3 × 10–12","Pinggul ke belakang; dumbbell dekat paha dan tulang kering"],
+ ["Dumbbell Bulgarian Split Squat","2 × 8–10 tiap kaki","Kaki belakang di bench stabil; gunakan beban terkontrol"],
+ ["Barbell Hip Thrust","3 × 10–12","Kunci gerak dengan glute; jangan hiper-ekstensi pinggang"]]}
 };
 function show(view){
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===view));
@@ -150,10 +150,48 @@ function profileFor(name){
  const key=name.toLowerCase();
  const exact=willfitGuides[key]||exerciseGuides[key];
  if(exact)return {...exact,kind:'specific'};
- if(/row/.test(key))return {...guideProfiles.pull,photo:'chest-supported-row',video:name+' proper form'};
- if(/press/.test(key))return {...guideProfiles.press,photo:'bench-press',video:name+' proper form'};
- if(/curl|extension|calf/.test(key))return {...guideProfiles.legs,photo:'leg-curl',video:name+' proper form'};
- return {...guideProfiles.core,photo:'dead-bug',video:name+' proper form'};
+ const custom={
+  'chest press machine':{muscles:'Dada, trisep, bahu depan',setup:'Atur tinggi kursi agar handle sejajar pertengahan dada. Punggung dan kepala menempel sandaran, kaki menapak, bahu tidak terangkat.',steps:['Pegang handle dan stabilkan tulang belikat pada sandaran.','Dorong handle ke depan sampai lengan hampir lurus tanpa mengunci siku keras.','Kembali perlahan sampai dada meregang nyaman; jangan biarkan beban membanting.'],breath:'Hembuskan saat mendorong; tarik napas saat kembali.',mistakes:'Kursi terlalu tinggi/rendah, bahu terangkat, siku terkunci keras, atau punggung terangkat dari sandaran.',video:'machine chest press proper form'},
+  'incline dumbbell press':{muscles:'Dada atas, trisep, bahu depan',setup:'Atur incline bench sekitar 20–35 derajat. Kaki menapak, dumbbell di sisi dada atas dan pergelangan netral.',steps:['Turunkan dumbbell perlahan ke sisi dada atas dengan siku sedikit di bawah garis bahu.','Dorong ke atas mengikuti jalur alami tanpa membenturkan dumbbell.','Turunkan kembali dengan kontrol dan pertahankan punggung menempel pada bench.'],breath:'Tarik napas saat turun; hembuskan saat mendorong.',mistakes:'Bangku terlalu tegak, siku melebar ekstrem, pinggang melengkung berlebihan, atau dumbbell saling berbenturan.',video:'incline dumbbell press proper form'},
+  'one-arm dumbbell row':{muscles:'Latissimus, punggung tengah, bisep',setup:'Topang satu tangan dan lutut pada flat/incline bench yang stabil. Punggung netral, dumbbell menggantung di bawah bahu.',steps:['Biarkan bahu memanjang tanpa memutar torso.','Tarik dumbbell ke arah pinggul dengan siku dekat badan.','Turunkan perlahan sampai lengan memanjang tanpa memutar pinggang.'],breath:'Hembuskan saat menarik; tarik napas saat menurunkan.',mistakes:'Memutar badan, mengangkat bahu, menarik ke arah dada secara berlebihan, atau mengayun beban.',video:'one arm dumbbell row proper form'},
+  'lat pulldown (cable machine)':{muscles:'Latissimus, punggung atas, bisep',setup:'Pasang bar pada pulley atas. Atur bantalan paha, duduk tegak dan pegang bar sedikit lebih lebar dari bahu.',steps:['Turunkan bahu dari telinga dan kencangkan torso.','Tarik bar ke dada atas di depan tubuh; siku bergerak turun ke samping.','Kembalikan bar perlahan sampai lengan hampir lurus tanpa melepas kontrol.'],breath:'Hembuskan saat menarik; tarik napas saat kembali.',mistakes:'Menarik ke belakang leher, mengayun torso, atau melepas beban hingga membanting.',video:'lat pulldown cable machine proper form'},
+  'shoulder press machine':{muscles:'Deltoid, trisep',setup:'Atur kursi agar handle mulai sekitar tinggi telinga/bahu. Punggung menempel sandaran dan kaki menapak.',steps:['Pegang handle dengan pergelangan netral dan siku sedikit di depan badan.','Dorong ke atas sesuai rentang bahu yang nyaman.','Turunkan perlahan sampai posisi awal tanpa membiarkan beban jatuh.'],breath:'Hembuskan saat mendorong; tarik napas saat menurunkan.',mistakes:'Kursi salah tinggi, pinggang melengkung, bahu terjepit, atau mengunci siku keras.',video:'shoulder press machine proper form'},
+  'cable triceps pressdown':{muscles:'Trisep',setup:'Pasang handle pada pulley atas. Berdiri stabil, siku dekat sisi badan dan bahu rileks.',steps:['Mulai dengan siku menekuk dan lengan atas diam.','Luruskan siku untuk menekan handle ke bawah.','Kembali perlahan sampai siku menekuk tanpa menggerakkan bahu.'],breath:'Hembuskan saat menekan; tarik napas saat kembali.',mistakes:'Mengayun torso, siku bergerak maju-mundur, pergelangan tertekuk, atau beban terlalu berat.',video:'cable triceps pressdown proper form'},
+  'dumbbell biceps curl':{muscles:'Bisep, brachialis',setup:'Berdiri tegak dengan dumbbell di samping paha, siku dekat badan dan pergelangan netral.',steps:['Tekuk siku untuk mengangkat dumbbell tanpa mengayun bahu.','Jaga siku tetap dekat badan dan jangan mendorong pinggul ke depan.','Turunkan perlahan sampai lengan hampir lurus.'],breath:'Hembuskan saat mengangkat; tarik napas saat menurunkan.',mistakes:'Mengayun badan, siku maju, pergelangan menekuk, atau menurunkan beban terlalu cepat.',video:'dumbbell biceps curl proper form'},
+  'hack squat machine':{muscles:'Quadriceps, glute, adductor',setup:'Atur bahu di bawah pad dan punggung menempel pada sandaran. Letakkan kaki selebar bahu pada platform.',steps:['Lepaskan pengunci sesuai petunjuk mesin dan stabilkan core.','Turun dengan lutut mengikuti arah jari kaki; jaga tumit tetap menapak.','Dorong platform untuk naik tanpa mengunci lutut keras, lalu amankan pengunci.'],breath:'Tarik napas dan kencangkan core saat turun; hembuskan saat mendorong naik.',mistakes:'Tumit terangkat, lutut kolaps ke dalam, pinggang terangkat dari sandaran, atau kedalaman dipaksakan.',video:'hack squat machine proper form'},
+  'leg press machine':{muscles:'Quadriceps, glute, hamstring',setup:'Atur sandaran dan posisi kaki pada platform sekitar selebar bahu. Punggung serta panggul menempel pada bantalan.',steps:['Turunkan platform perlahan sampai kedalaman yang tidak membuat panggul menggulung.','Dorong platform melalui seluruh telapak kaki.','Kembali perlahan tanpa mengunci lutut atau membiarkan beban membanting.'],breath:'Tarik napas saat menurunkan; hembuskan saat mendorong.',mistakes:'Lutut masuk ke dalam, panggul terangkat, kedalaman berlebihan, atau lutut terkunci keras.',video:'leg press machine proper form'},
+  'barbell romanian deadlift':{muscles:'Hamstring, glute, erector spinae',setup:'Pegang bar di depan paha, kaki selebar pinggul, lutut sedikit menekuk dan punggung netral.',steps:['Dorong pinggul ke belakang sambil menjaga bar dekat paha.','Turunkan sampai hamstring terasa meregang tanpa punggung membulat.','Dorong pinggul ke depan untuk berdiri; jangan bersandar berlebihan di puncak.'],breath:'Tarik napas saat hinge; hembuskan saat berdiri.',mistakes:'Bar menjauh dari kaki, gerak berubah menjadi squat, punggung membulat, atau hiper-ekstensi pinggang.',video:'barbell romanian deadlift proper form'},
+  'leg extension machine':{muscles:'Quadriceps',setup:'Atur poros mesin sejajar lutut dan pad berada di atas pergelangan kaki. Punggung menempel sandaran.',steps:['Mulai dengan lutut menekuk pada rentang nyaman.','Luruskan lutut untuk mengangkat pad tanpa menendang atau mengunci keras.','Turunkan perlahan sampai posisi awal.'],breath:'Hembuskan saat meluruskan; tarik napas saat menurunkan.',mistakes:'Poros tidak sejajar lutut, mengayun, mengunci lutut keras, atau beban terlalu berat.',video:'leg extension machine proper form'},
+  'seated leg curl machine':{muscles:'Hamstring',setup:'Atur poros mesin sejajar lutut, pad paha menahan paha dan pad bawah berada di atas tumit.',steps:['Mulai dengan kaki hampir lurus dan tubuh menempel sandaran.','Tekuk lutut untuk menarik pad ke bawah/belakang sesuai desain mesin.','Kembali perlahan tanpa melepas beban secara mendadak.'],breath:'Hembuskan saat menekuk; tarik napas saat kembali.',mistakes:'Pad salah posisi, pinggul terangkat, gerakan tersentak, atau rentang gerak dipaksakan.',video:'seated leg curl machine proper form'},
+  'barbell hip thrust':{muscles:'Gluteus maximus, hamstring',setup:'Sandarkan punggung atas pada bench yang stabil. Letakkan bar beralas pada lipatan pinggul, kaki menapak selebar pinggul.',steps:['Mulai dengan pinggul turun dan dagu sedikit masuk.','Dorong tumit dan angkat pinggul sampai torso mendekati sejajar paha.','Turunkan perlahan; jaga tulang rusuk dan panggul tetap terkendali.'],breath:'Hembuskan saat mengangkat; tarik napas saat turun.',mistakes:'Bench bergeser, bar tanpa bantalan, pinggang melengkung berlebihan, atau mendorong dari ujung kaki.',video:'barbell hip thrust proper form'},
+  'dumbbell standing calf raise':{muscles:'Gastrocnemius dan soleus',setup:'Berdiri tegak sambil memegang dumbbell di sisi tubuh. Gunakan pegangan stabil untuk keseimbangan jika perlu.',steps:['Turunkan tumit secara perlahan sampai terasa regangan nyaman.','Dorong melalui bola kaki untuk mengangkat tumit setinggi mungkin.','Tahan singkat lalu turunkan tanpa memantul.'],breath:'Hembuskan saat naik; tarik napas saat turun.',mistakes:'Memantul, pergelangan kaki bergulir, atau menekuk lutut berlebihan.',video:'dumbbell standing calf raise proper form'},
+  'treadmill incline walk intervals':{muscles:'Kardiovaskular, glute, betis dan tungkai',setup:'Pasang safety clip, mulai dengan kecepatan rendah dan tanjakan ringan. Pilih intensitas sesuai kebugaran.',steps:['Jalan ringan 2–3 menit untuk pemanasan.','Naikkan tanjakan atau kecepatan selama interval kerja tanpa berlari jika belum siap.','Turunkan kembali intensitas saat interval ringan dan akhiri dengan pendinginan.'],breath:'Bernapas ritmis; intensitas kerja tetap terkendali.',mistakes:'Melompat ke belt yang bergerak, berpegangan terus pada handle, atau menaikkan tanjakan terlalu cepat.',video:'treadmill incline walk interval workout'},
+  'stationary bike intervals':{muscles:'Kardiovaskular, quadriceps, glute',setup:'Atur sadel agar lutut sedikit menekuk pada titik pedal terendah. Mulai resistensi ringan.',steps:['Kayuh ringan 2–3 menit.','Ganti interval sedang dan ringan sesuai durasi program.','Turunkan resistensi dan tempo untuk pendinginan.'],breath:'Bernapas ritmis; jangan menahan napas.',mistakes:'Sadel terlalu rendah, resistensi terlalu berat sejak awal, atau mengayuh dengan gerakan tersentak.',video:'stationary bike interval workout'},
+  'stairmaster intervals':{muscles:'Kardiovaskular, quadriceps, glute, betis',setup:'Naik ke pedal saat alat berhenti/aman. Mulai level rendah dan berdiri tegak.',steps:['Mulai pada level rendah untuk pemanasan.','Naikkan level pada interval kerja dengan langkah stabil.','Turunkan level bertahap untuk pemulihan dan pendinginan.'],breath:'Bernapas ritmis; pilih level yang masih bisa dikontrol.',mistakes:'Menggantungkan berat badan pada handle, melangkah terlalu cepat, atau memilih level terlalu tinggi.',video:'stairmaster interval workout proper form'},
+  'kettlebell swing':{muscles:'Glute, hamstring, core, punggung atas',setup:'Pilih kettlebell ringan-menengah. Berdiri selebar bahu, kettlebell di depan kaki dan kuasai hip hinge terlebih dahulu.',steps:['Dorong pinggul ke belakang dan ayunkan kettlebell ke belakang di antara paha.','Dorong pinggul ke depan dengan kuat agar kettlebell melayang; lengan hanya menjadi penghubung.','Biarkan kettlebell kembali melalui hinge; jangan jongkok dalam atau mengangkat dengan bahu.'],breath:'Hembuskan saat pinggul mendorong ke depan; tarik napas saat kettlebell kembali.',mistakes:'Mengangkat dengan lengan, squat berlebihan, punggung membulat, atau mengayun terlalu tinggi hingga kehilangan posisi.',video:'kettlebell swing hip hinge proper form'},
+  'trx body row':{muscles:'Punggung, bisep, core',setup:'Atur panjang strap TRX dan pegang handle. Condongkan tubuh dengan badan satu garis dan kaki stabil.',steps:['Mulai dengan lengan lurus dan bahu terkendali.','Tarik dada menuju handle dengan siku bergerak ke belakang.','Turunkan tubuh perlahan sampai lengan kembali lurus tanpa pinggul turun.'],breath:'Hembuskan saat menarik; tarik napas saat kembali.',mistakes:'Pinggul turun, bahu terangkat, gerakan tersentak, atau sudut tubuh terlalu sulit.',video:'TRX inverted row proper form'},
+  'bosu plank hold':{muscles:'Core, bahu dan stabilisator pinggul',setup:'Letakkan BOSU pada permukaan stabil. Tempatkan lengan/tangan pada sisi yang aman sesuai instruksi pelatih.',steps:['Angkat lutut dan bentuk garis kepala-pinggul-tumit.','Kencangkan perut dan glute sambil menekan BOSU dengan stabil.','Tahan durasi yang ditentukan sambil bernapas normal; turun sebelum posisi rusak.'],breath:'Bernapas pendek dan teratur; jangan menahan napas.',mistakes:'Pinggul turun/terlalu tinggi, bahu kolaps, atau BOSU bergeser.',video:'BOSU ball plank proper form'},
+  'incline chest press machine':{muscles:'Dada atas, trisep, bahu depan',setup:'Atur kursi agar handle sejajar dada atas. Punggung menempel sandaran dan kaki menapak.',steps:['Pegang handle dengan bahu stabil.','Dorong ke depan/atas mengikuti jalur mesin tanpa mengunci siku keras.','Kembali perlahan sampai dada meregang nyaman.'],breath:'Hembuskan saat mendorong; tarik napas saat kembali.',mistakes:'Handle terlalu tinggi, bahu terangkat, atau punggung terangkat dari sandaran.',video:'incline chest press machine proper form'},
+  'seated cable row':{muscles:'Latissimus, rhomboid, trapezius tengah, bisep',setup:'Atur pulley rendah dan duduk dengan kaki menapak pada footplate. Punggung netral, lutut sedikit menekuk.',steps:['Mulai dengan lengan memanjang dan bahu tidak terangkat.','Tarik handle ke arah perut bawah dengan siku dekat badan; jangan mengayun torso.','Kembalikan handle perlahan sampai lengan memanjang.'],breath:'Hembuskan saat menarik; tarik napas saat kembali.',mistakes:'Membulatkan punggung, mengayun ke belakang, menarik bahu ke telinga, atau melepas beban mendadak.',video:'seated cable row proper form'},
+  'cable chest fly':{muscles:'Dada, bahu depan',setup:'Atur dua pulley sekitar tinggi dada dan pilih beban ringan. Berdiri stabil dengan satu kaki di depan.',steps:['Mulai dengan lengan terbuka dan siku sedikit menekuk.','Rapatkan kedua lengan di depan dada dengan gerak memeluk.','Buka kembali perlahan sampai dada meregang nyaman.'],breath:'Hembuskan saat merapatkan; tarik napas saat membuka.',mistakes:'Siku terlalu lurus, bahu maju berlebihan, badan mengayun, atau rentang terlalu dalam.',video:'cable chest fly proper form'},
+  'wide-grip lat pulldown (cable)':{muscles:'Latissimus, punggung atas, bisep',setup:'Pasang bar lebar pada pulley atas, kunci paha dengan pad, dan duduk tegak.',steps:['Turunkan bahu dari telinga.','Tarik bar ke dada atas di depan tubuh dengan siku turun ke samping.','Kembalikan perlahan; jangan tarik ke belakang leher.'],breath:'Hembuskan saat menarik; tarik napas saat kembali.',mistakes:'Menarik ke belakang leher, torso terlalu rebah, atau mengayun beban.',video:'wide grip lat pulldown proper form'},
+  'machine shoulder press':{muscles:'Deltoid dan trisep',setup:'Sesuaikan tinggi kursi dan posisi handle pada bahu. Punggung menempel sandaran.',steps:['Stabilkan pergelangan dan core.','Dorong handle ke atas mengikuti lintasan mesin.','Turunkan perlahan tanpa membiarkan beban jatuh.'],breath:'Hembuskan saat mendorong; tarik napas saat turun.',mistakes:'Pinggang melengkung, handle terlalu rendah, atau siku terkunci keras.',video:'machine shoulder press proper form'},
+  'cable lateral raise':{muscles:'Deltoid samping',setup:'Atur pulley rendah, berdiri menyamping dan pegang handle dengan tangan luar. Siku sedikit menekuk.',steps:['Mulai dengan tangan di samping pinggul.','Angkat lengan ke samping sampai sekitar tinggi bahu.','Turunkan perlahan sambil menjaga tegangan kabel.'],breath:'Hembuskan saat mengangkat; tarik napas saat turun.',mistakes:'Mengayun badan, mengangkat bahu, atau beban terlalu berat.',video:'cable lateral raise proper form'},
+  'dumbbell hammer curl':{muscles:'Bisep, brachialis, brachioradialis',setup:'Berdiri tegak, dumbbell di sisi paha dengan telapak saling berhadapan.',steps:['Jaga siku dekat badan.','Tekuk siku untuk mengangkat dumbbell tanpa memutar pergelangan.','Turunkan perlahan sampai lengan hampir lurus.'],breath:'Hembuskan saat mengangkat; tarik napas saat turun.',mistakes:'Mengayun badan, siku maju, atau pergelangan menekuk.',video:'dumbbell hammer curl proper form'},
+  'leg press (glute-bias stance)':{muscles:'Glute, quadriceps, hamstring',setup:'Atur kaki sedikit lebih tinggi pada platform dengan jarak nyaman. Panggul dan punggung tetap menempel sandaran.',steps:['Turunkan platform perlahan sampai panggul tetap menempel.','Dorong platform melalui tumit dan seluruh telapak kaki.','Kembali perlahan tanpa mengunci lutut keras.'],breath:'Tarik napas saat turun; hembuskan saat mendorong.',mistakes:'Kaki terlalu tinggi hingga panggul menggulung, lutut kolaps, atau rentang terlalu dalam.',video:'leg press glute bias foot placement'},
+  'hack squat machine (controlled reps)':{muscles:'Quadriceps, glute',setup:'Atur bahu pada pad, punggung menempel sandaran, dan kaki stabil pada platform.',steps:['Lepas pengunci dan kencangkan core.','Turun dengan tempo terkontrol dan lutut searah jari kaki.','Dorong naik tanpa mengunci lutut keras lalu amankan pengunci.'],breath:'Tarik napas saat turun; hembuskan saat naik.',mistakes:'Tumit terangkat, lutut kolaps, atau pinggul terangkat dari sandaran.',video:'hack squat machine controlled reps'},
+  'dumbbell bulgarian split squat':{muscles:'Quadriceps, glute, adductor',setup:'Tempatkan kaki belakang di flat bench yang stabil; posisi kaki depan cukup jauh. Pegang dumbbell di sisi tubuh.',steps:['Turunkan pinggul dengan torso stabil.','Jaga lutut depan mengikuti arah jari kaki dan tumit menapak.','Dorong melalui kaki depan untuk kembali berdiri.'],breath:'Tarik napas saat turun; hembuskan saat naik.',mistakes:'Bangku terlalu tinggi, jarak kaki terlalu sempit, lutut kolaps, atau kehilangan keseimbangan.',video:'dumbbell bulgarian split squat proper form'}
+ };
+ if(custom[key])return {...custom[key],kind:'specific'};
+ if(/row/.test(key))return {...guideProfiles.pull,video:name+' proper form'};
+ if(/press/.test(key))return {...guideProfiles.press,video:name+' proper form'};
+ if(/curl|extension|calf/.test(key))return {...guideProfiles.legs,video:name+' proper form'};
+ if(/squat/.test(key))return {...guideProfiles.squat,video:name+' proper form'};
+ if(/deadlift|hinge|hip thrust/.test(key))return {...guideProfiles.hinge,video:name+' proper form'};
+ if(/treadmill|bike|stairmaster/.test(key))return {...guideProfiles.cardio,video:name+' workout'};
+ if(/kettlebell/.test(key))return {...guideProfiles.hinge,video:name+' proper form'};
+ if(/trx|bosu|plank/.test(key))return {...guideProfiles.core,video:name+' proper form'};
+ return {...guideProfiles.core,video:name+' proper form'};
 }
 
 function guideIllustration(kind){
@@ -196,24 +234,28 @@ function photoStepSequence(guide, name){
 }
 
 const gymEquipment={
- freeweights:{label:'Free weights',items:'Barbell dan dumbbell (kategori free weights pada materi fasilitas)'},
- cardio:{label:'Cardio area',items:'Peralatan kardio; jenis unit spesifik belum terkonfirmasi'},
- cycling:{label:'Cycling',items:'Area/kelas cycling'},
- functional:{label:'Functional training',items:'Area latihan fungsional dan heavy bag yang terlihat pada foto fasilitas'},
- pilates:{label:'Pilates / mat',items:'Latihan mat dan mobilitas; jenis reformer belum terkonfirmasi'}
+ freeweights:{label:'Free weights',items:'Dumbbell beragam beban, barbell, weight plates, flat bench dan incline bench.'},
+ cable:{label:'Cable machine',items:'Cable machine untuk variasi tarikan, dorongan, fly dan isolasi dengan attachment yang sesuai.'},
+ strength:{label:'Strength machines',items:'Chest press, shoulder press, leg press, hack squat serta variasi mesin kaki/glutes yang tersedia.'},
+ cardio:{label:'Cardio area',items:'Treadmill, sepeda statis dan stair climber/Stairmaster.'},
+ functional:{label:'Functional area',items:'Kettlebell, TRX, BOSU ball dan perlengkapan agility/core.'},
+ pilates:{label:'Pilates studio',items:'Pilates Reformer tersedia untuk sesi WillPilates; bukan kebutuhan wajib program strength.'}
 };
 function equipmentForExercise(name){
  const n=name.toLowerCase();
- if(/cycling/.test(n))return {need:['cycling'],alt:'Gunakan sesi cycling pada intensitas sedang.'};
- if(/cardio area/.test(n))return {need:['cardio'],alt:'Pilih unit kardio yang tersedia di area cardio; jenis unit perlu dicek langsung.'};
- if(/boxing/.test(n))return {need:['functional'],alt:'Jika heavy bag tidak tersedia saat sesi, ganti dengan shadow boxing tanpa kontak.'};
- if(/pilates|dead bug|side plank|mountain climber|push-up|mobility|squat to reach/.test(n))return {need:['pilates','functional'],alt:'Gerakan dapat dilakukan di mat atau area lantai fungsional tanpa mesin khusus.'};
- return {need:['freeweights'],alt:'Gunakan variasi berat badan untuk pola gerak yang sama jika dumbbell/barbell sedang dipakai.'};
+ if(/chest press machine|incline chest press|shoulder press machine|machine shoulder press|hack squat|leg press|leg extension|leg curl/.test(n))return {need:['strength'],alt:'Pilih variasi dumbbell/barbell dengan pola gerak dan otot sasaran yang sama jika mesin sedang digunakan.'};
+ if(/cable|lat pulldown|seated cable row/.test(n))return {need:['cable'],alt:'Gunakan dumbbell row atau dumbbell press sesuai pola gerak; jangan mengganti dengan mesin yang tidak tersedia.'};
+ if(/treadmill/.test(n))return {need:['cardio'],alt:'Ganti dengan sepeda statis atau Stairmaster pada durasi dan intensitas setara.'};
+ if(/bike|cycling|stationary/.test(n))return {need:['cardio'],alt:'Ganti dengan treadmill incline walk atau Stairmaster dengan intensitas setara.'};
+ if(/stairmaster|stair climber/.test(n))return {need:['cardio'],alt:'Ganti dengan treadmill incline walk atau sepeda statis.'};
+ if(/kettlebell|trx|bosu/.test(n))return {need:['functional'],alt:'Gunakan variasi bodyweight di area fungsional jika alat sedang dipakai.'};
+ if(/pilates/.test(n))return {need:['pilates'],alt:'Pilates Reformer hanya untuk sesi Pilates; jangan dianggap alat wajib untuk program A–E.'};
+ return {need:['freeweights'],alt:'Gunakan variasi dumbbell/barbell dari area free weights dengan pola gerak yang sama.'};
 }
 function equipmentGuideMarkup(name){
  const info=equipmentForExercise(name);
  const chips=info.need.map(k=>`<span class="equipment-chip">${gymEquipment[k].label}</span>`).join('');
- return `<section class="gym-equipment-note"><div class="eyebrow">PERALATAN ACUAN WILLFITNESS</div><div>${chips}</div><p class="tiny">${info.need.map(k=>gymEquipment[k].items).join(' • ')}</p><p class="tiny"><b>Alternatif:</b> ${info.alt}</p></section>`;
+ return `<section class="gym-equipment-note"><div class="eyebrow">ALAT YANG DIGUNAKAN</div><div>${chips}</div><p class="tiny">${info.need.map(k=>gymEquipment[k].items).join(' • ')}</p><p class="tiny"><b>Alternatif:</b> ${info.alt}</p></section>`;
 }
 
 function openExerciseGuide(index){const item=plans[day].items[index];if(!item)return;const guide=profileFor(item[0]);const prior=(data.workoutLogs||[]).filter(x=>x.day===day&&x.exercise===item[0]);const last=prior.at(-1);document.getElementById('exerciseGuideContent').innerHTML=`<div class="guide-head"><div><div class="eyebrow">EXERCISE GUIDE · ${day}</div><h2 id="guideTitle">${item[0]}</h2><div class="tiny">Target ${item[1]} · ${item[2]}</div></div><button class="secondary" id="closeExerciseGuide" aria-label="Tutup">✕</button></div>${exerciseMedia(item[0],guide)}${photoStepSequence(guide,item[0])}${equipmentGuideMarkup(item[0])}<div class="guide-tags"><span>Otot: ${guide.muscles}</span><span>Program ${plans[day].name}</span></div><div class="guide-section"><h3>1 · Persiapan</h3><p class="tiny">${guide.setup}</p></div><div class="guide-section"><h3>2 · Teknik gerakan</h3><ol>${guide.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="guide-section"><h3>3 · Pernapasan</h3><p class="tiny">${guide.breath}</p></div><div class="guide-section"><h3>4 · Hindari kesalahan ini</h3><p class="tiny">${guide.mistakes}</p></div><div class="guide-section"><h3>Catat set latihan ini</h3><div class="tiny">${last?`Catatan terakhir: ${last.weight} kg × ${last.reps} reps (${last.date})`:'Belum ada catatan untuk gerakan ini.'}</div><div class="guide-logger"><label>Beban (kg)<input id="guideWeight" type="number" min="0" max="1000" step="0.5" placeholder="Contoh 20" value="${last?.weight??''}"></label><label>Repetisi<input id="guideReps" type="number" min="1" max="100" placeholder="Contoh 10"></label></div><div class="guide-actions"><button id="guideSaveSet">Simpan set</button><button class="secondary" id="guideDone">Tutup panduan</button></div></div><p class="tiny">Gunakan beban yang memungkinkan teknik tetap rapi. Hentikan gerakan jika muncul nyeri tajam, pusing, atau sesak yang tidak biasa. Foto adalah referensi visual; variasi alat dan proporsi tubuh dapat berbeda. Minta koreksi pelatih bila belum yakin.</p>`;
