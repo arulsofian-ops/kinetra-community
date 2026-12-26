@@ -1,0 +1,17 @@
+KINETRA v2.0 PHOTO CATALOG AUDIT
+
+What was verified in the supplied v1.9.4 archive:
+- 33 scheduled exercise entries across programs A-E.
+- 12 named photo sequences exist in assets/steps (3 files each = 36 files).
+- The app intentionally displays a notice for exercises without a dedicated step sequence.
+- Several entries share movement families or equipment variants; those must not be shown as exact photo matches unless the exercise variation is the same.
+- Existing step photos are valid JPEGs; some have inconsistent source aspect ratios.
+
+Changes in this package:
+- Removed conflicting injected photo CSS from earlier versions.
+- Photo cards now use natural source aspect ratio (width:100%, height:auto).
+- No forced 16:9/4:3 aspect ratio, no object-fit:cover, no transform/zoom, no fixed image height.
+- Service worker cache key bumped to v2.0 so updated layout can be fetched.
+
+Important completeness note:
+This package fixes photo framing and cache invalidation. It does NOT invent missing exercise-specific photos. The source archive contains 12 step-photo sequences for 33 scheduled entries, so 21 entries still need their own verified photo sequences. The app will continue to show an explicit not-yet-available notice for those entries rather than display a misleading exercise photo.

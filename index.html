@@ -113,6 +113,17 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 @media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important}.photo-step{display:flex!important;flex-direction:column!important}}
 
 </style>
+
+<style id="kinetra-v2-photo-natural-layout">
+/* v2.0: preserve each photograph's true aspect ratio; never crop, stretch, or zoom. */
+.photo-steps{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin:14px 0 18px!important}
+.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
+.photo-step img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;image-rendering:auto!important;background:#111710!important}
+.photo-step .step-copy{padding:12px 14px!important}
+.photo-step .step-no{display:block!important}
+.photo-step p{overflow-wrap:anywhere}
+@media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}.photo-step{display:flex!important;flex-direction:column!important}}
+</style>
 </head>
 <body class="auth-pending">
 <div id="authGate" class="visible"><div class="auth-panel"><img class="auth-mark" src="./icon-512.png" alt="KINETRA"><div class="eyebrow">COMMUNITY FITNESS PLATFORM</div><h1>Welcome to KINETRA</h1><p>Masuk dengan akun Google untuk membuka ruang latihan dan progres pribadimu. Data setiap anggota tersimpan terpisah.</p><button id="loginGoogleButton">Masuk dengan Google</button><p id="loginStatus" role="status">Memeriksa koneksi akun...</p></div></div>
@@ -288,22 +299,4 @@ if ("serviceWorker" in navigator) {
 </script>
 
 
-<style id="kinetra-v1-9-4-full-photo-frame">
-/* Preserve the complete source photograph: no forced crop, zoom, or fixed aspect ratio. */
-.photo-steps{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
-.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
-.photo-step img{
- display:block!important;width:100%!important;height:auto!important;max-height:none!important;
- aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;
- transform:none!important;image-rendering:auto!important;background:#090d09!important;
-}
-.photo-step .step-copy{padding:12px 14px!important}
-</style>
-
 </body></html>
-<style id="kinetra-photo-natural-v193">
-.photo-step img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/3!important;object-fit:contain!important;object-position:center!important;background:#090d09!important;transform:none!important}
-.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important}
-.photo-steps{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
-@media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important}}
-</style>
