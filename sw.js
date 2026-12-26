@@ -1,4 +1,4 @@
-const CACHE = "kinetra-v2-2-willfitness-equipment-mode";
+const CACHE = "kinetra-v2-3-willfitness-confirmed-equipment";
 const ASSETS = ["./", "./index.html", "./app.js", "./firebase-sync.js", "./firebase-config.js", "./manifest.webmanifest", "./icon.svg", "./assets/press.jpg", "./assets/pull.jpg", "./assets/pulldown.jpg", "./assets/shoulder.jpg", "./assets/squat.jpg", "./assets/hinge.jpg", "./assets/legpress.jpg", "./assets/curl.jpg", "./assets/steps/bench-press-step1.jpg", "./assets/steps/bench-press-step2.jpg", "./assets/steps/bench-press-step3.jpg", "./assets/steps/chest-supported-row-step1.jpg", "./assets/steps/chest-supported-row-step2.jpg", "./assets/steps/chest-supported-row-step3.jpg", "./assets/steps/lat-pulldown-step1.jpg", "./assets/steps/lat-pulldown-step2.jpg", "./assets/steps/lat-pulldown-step3.jpg", "./assets/steps/dumbbell-shoulder-press-step1.jpg", "./assets/steps/dumbbell-shoulder-press-step2.jpg", "./assets/steps/dumbbell-shoulder-press-step3.jpg", "./assets/steps/cable-lateral-raise-step1.jpg", "./assets/steps/cable-lateral-raise-step2.jpg", "./assets/steps/cable-lateral-raise-step3.jpg", "./assets/steps/triceps-pressdown-step1.jpg", "./assets/steps/triceps-pressdown-step2.jpg", "./assets/steps/triceps-pressdown-step3.jpg", "./assets/steps/dumbbell-curl-step1.jpg", "./assets/steps/dumbbell-curl-step2.jpg", "./assets/steps/dumbbell-curl-step3.jpg", "./assets/steps/back-squat-step1.jpg", "./assets/steps/back-squat-step2.jpg", "./assets/steps/back-squat-step3.jpg", "./assets/steps/romanian-deadlift-step1.jpg", "./assets/steps/romanian-deadlift-step2.jpg", "./assets/steps/romanian-deadlift-step3.jpg", "./assets/steps/leg-press-step1.jpg", "./assets/steps/leg-press-step2.jpg", "./assets/steps/leg-press-step3.jpg", "./assets/steps/leg-curl-step1.jpg", "./assets/steps/leg-curl-step2.jpg", "./assets/steps/leg-curl-step3.jpg", "./assets/steps/standing-calf-raise-step1.jpg", "./assets/steps/standing-calf-raise-step2.jpg", "./assets/steps/standing-calf-raise-step3.jpg"];
 
 self.addEventListener("install", event => {
@@ -9,7 +9,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith("cepi-body-") && key !== CACHE).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith("kinetra-") && key !== CACHE).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
