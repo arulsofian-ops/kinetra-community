@@ -112,6 +112,27 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 .photo-step .step-copy{padding:12px 14px!important}
 @media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:contain!important}.photo-step{display:flex!important;flex-direction:column!important}}
 
+
+/* KINETRA v2.1 — natural full-frame photo rendering */
+.photo-steps{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
+.photo-step img{
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ max-height:clamp(240px,62vw,560px)!important;
+ aspect-ratio:auto!important;
+ object-fit:contain!important;
+ object-position:center center!important;
+ background:#090d09!important;
+ image-rendering:auto!important;
+}
+.photo-step .step-copy{padding:12px 14px!important}
+@media(min-width:760px){
+ .photo-step img{max-height:560px!important}
+}
+.exercise-photo img{width:100%!important;height:auto!important;max-height:560px!important;object-fit:contain!important;object-position:center!important}
+
 </style>
 
 <style id="kinetra-v2-photo-natural-layout">
@@ -123,6 +144,27 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 .photo-step .step-no{display:block!important}
 .photo-step p{overflow-wrap:anywhere}
 @media(max-width:560px){.photo-step img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}.photo-step{display:flex!important;flex-direction:column!important}}
+
+/* KINETRA v2.1 — natural full-frame photo rendering */
+.photo-steps{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.photo-step{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
+.photo-step img{
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ max-height:clamp(240px,62vw,560px)!important;
+ aspect-ratio:auto!important;
+ object-fit:contain!important;
+ object-position:center center!important;
+ background:#090d09!important;
+ image-rendering:auto!important;
+}
+.photo-step .step-copy{padding:12px 14px!important}
+@media(min-width:760px){
+ .photo-step img{max-height:560px!important}
+}
+.exercise-photo img{width:100%!important;height:auto!important;max-height:560px!important;object-fit:contain!important;object-position:center!important}
+
 </style>
 </head>
 <body class="auth-pending">
