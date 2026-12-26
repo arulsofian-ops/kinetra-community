@@ -1,0 +1,17 @@
+{
+  "name": "KINETRA — Personal Fitness Platform",
+  "short_name": "KINETRA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d08",
+  "theme_color": "#090d08",
+  "description": "Train smarter. Track progress. Live stronger.",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
