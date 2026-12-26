@@ -217,7 +217,7 @@ function exerciseMedia(name,guide){
 }
 function photoStepSequence(guide, name){
  const n=name.toLowerCase();
- const exactPhotoMap=[[/^chest press machine$/, 'chest-press-machine'],[/^barbell bench press \/ chest press$/, 'bench-press'],[/chest-supported row/, 'chest-supported-row'],[/lat pulldown/, 'lat-pulldown'],[/dumbbell shoulder press/, 'dumbbell-shoulder-press'],[/cable lateral raise/, 'cable-lateral-raise'],[/triceps pressdown/, 'triceps-pressdown'],[/dumbbell (biceps )?curl/, 'dumbbell-curl'],[/back squat/, 'back-squat'],[/barbell romanian deadlift/, 'romanian-deadlift'],[/^leg press( machine)?$/, 'leg-press'],[/leg curl/, 'leg-curl'],[/standing calf raise/, 'standing-calf-raise']];
+ const exactPhotoMap=[[/^chest press machine$/, 'chest-press-machine'],[/barbell bench press/, 'bench-press'],[/chest-supported row/, 'chest-supported-row'],[/lat pulldown/, 'lat-pulldown'],[/^dumbbell shoulder press$/, 'dumbbell-shoulder-press'],[/cable lateral raise/, 'cable-lateral-raise'],[/triceps pressdown/, 'triceps-pressdown'],[/dumbbell.*curl|biceps curl/, 'dumbbell-curl'],[/^back squat$/, 'back-squat'],[/romanian deadlift/, 'romanian-deadlift'],[/leg press/, 'leg-press'],[/leg curl/, 'leg-curl'],[/standing calf raise/, 'standing-calf-raise']];
  const photoKey=(exactPhotoMap.find(([re])=>re.test(n))||[])[1]||'';
  const steps=guide.steps||[];
  const labels=['01 · POSISI AWAL','02 · FASE GERAK','03 · KEMBALI TERKONTROL'];
