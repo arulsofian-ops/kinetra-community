@@ -217,7 +217,7 @@ function exerciseMedia(name,guide){
 }
 function photoStepSequence(guide, name){
  const n=name.toLowerCase();
- const exactPhotoMap=[[/barbell bench press|chest press/, 'bench-press'],[/chest-supported row/, 'chest-supported-row'],[/^lat pulldown$/, 'lat-pulldown'],[/dumbbell shoulder press/, 'dumbbell-shoulder-press'],[/cable lateral raise/, 'cable-lateral-raise'],[/triceps pressdown/, 'triceps-pressdown'],[/dumbbell curl/, 'dumbbell-curl'],[/back squat/, 'back-squat'],[/romanian deadlift/, 'romanian-deadlift'],[/^leg press$/, 'leg-press'],[/leg curl/, 'leg-curl'],[/standing calf raise/, 'standing-calf-raise']];
+ const exactPhotoMap=[[/^chest press machine$/, 'chest-press-machine'],[/^barbell bench press \/ chest press$/, 'bench-press'],[/chest-supported row/, 'chest-supported-row'],[/lat pulldown/, 'lat-pulldown'],[/dumbbell shoulder press/, 'dumbbell-shoulder-press'],[/cable lateral raise/, 'cable-lateral-raise'],[/triceps pressdown/, 'triceps-pressdown'],[/dumbbell (biceps )?curl/, 'dumbbell-curl'],[/back squat/, 'back-squat'],[/barbell romanian deadlift/, 'romanian-deadlift'],[/^leg press( machine)?$/, 'leg-press'],[/leg curl/, 'leg-curl'],[/standing calf raise/, 'standing-calf-raise']];
  const photoKey=(exactPhotoMap.find(([re])=>re.test(n))||[])[1]||'';
  const steps=guide.steps||[];
  const labels=['01 · POSISI AWAL','02 · FASE GERAK','03 · KEMBALI TERKONTROL'];
@@ -226,7 +226,7 @@ function photoStepSequence(guide, name){
   'Lakukan fase utama gerakan dengan kontrol dan jalur yang sesuai.',
   'Kembali ke posisi awal secara perlahan tanpa melepas kendali beban.'
  ];
- const hasSequence=['bench-press','chest-supported-row','lat-pulldown','dumbbell-shoulder-press','cable-lateral-raise','triceps-pressdown','dumbbell-curl','back-squat','romanian-deadlift','leg-press','leg-curl','standing-calf-raise'].includes(photoKey);
+ const hasSequence=['chest-press-machine','bench-press','chest-supported-row','lat-pulldown','dumbbell-shoulder-press','cable-lateral-raise','triceps-pressdown','dumbbell-curl','back-squat','romanian-deadlift','leg-press','leg-curl','standing-calf-raise'].includes(photoKey);
  if(!hasSequence){
   return `<section class="photo-guide"><div class="eyebrow">PANDUAN FOTO BERTAHAP</div><div class="photo-sequence-note">Foto bertahap khusus untuk <b>${name}</b> sedang disiapkan. Untuk sementara, gunakan video tutorial dan instruksi teknik khusus di bawah ini. Kami tidak menampilkan foto gerakan lain seolah-olah gerakan ini.</div></section>`;
  }
