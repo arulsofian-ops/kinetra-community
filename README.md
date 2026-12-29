@@ -52,3 +52,15 @@ Firebase Spark quotas and terms can change. Monitor Firebase usage. Keep photos 
 - Cloud sync currently stores one personal fitness document per account. The current client merge strategy is suitable for a small personal dataset, but it is not a full conflict-resolution engine for simultaneous edits on multiple devices.
 - The current workout checklist is a lightweight tracker, not yet a detailed per-set load/repetition workout logger.
 - No medical diagnosis or automated clinical recommendations are provided.
+
+
+## KINETRA Exercise Media Expansion (current build)
+This build adds dedicated 3-step photo sequences for:
+- Dumbbell Step-Up
+- Dumbbell Reverse Lunge
+- Barbell Hip Thrust
+- Dumbbell Walking Lunge
+
+The app currently has 17 mapped exercise photo sequences (51 individual images) across the 33 workout slots. It does NOT yet have unique step-by-step photo sequences for all 33 slots. Unmapped exercises intentionally show a notice instead of borrowing an unrelated exercise photo. Treat generated photo assets as visual illustrations and follow the written technique instructions; ask a qualified trainer to check form where needed.
+
+Firebase configuration, Google authentication integration, Firestore rules, and sync code are retained from the uploaded repository. The JavaScript files were syntax-checked; live Firebase sign-in and cross-device sync were not tested as part of this packaging step.

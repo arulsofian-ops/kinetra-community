@@ -1,0 +1,29 @@
+KINETRA MEDIA AUDIT — CURRENT BUILD
+
+Program slots: 33 (A–E)
+Dedicated mapped photo sequences: 17
+Individual step photos: 51
+Sequence stages: 01 Posisi Awal, 02 Fase Gerak, 03 Kembali Terkontrol
+
+New sequences added in this build:
+- dumbbell-step-up (3)
+- dumbbell-reverse-lunge (3)
+- barbell-hip-thrust (3)
+- dumbbell-walking-lunge (3)
+
+Existing mapped sequences retained:
+- chest-press-machine
+- bench-press
+- chest-supported-row
+- lat-pulldown
+- dumbbell-shoulder-press
+- cable-lateral-raise
+- triceps-pressdown
+- dumbbell-curl
+- back-squat
+- romanian-deadlift
+- leg-press
+- leg-curl
+- standing-calf-raise
+
+16 of the 33 workout slots do not yet have dedicated sequences. The app deliberately displays a notice for unmapped movements rather than showing a misleading image.

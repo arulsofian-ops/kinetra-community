@@ -217,7 +217,7 @@ function exerciseMedia(name,guide){
 }
 function photoStepSequence(guide, name){
  const n=name.toLowerCase();
- const exactPhotoMap=[[/^chest press machine$/, 'chest-press-machine'],[/barbell bench press/, 'bench-press'],[/chest-supported row/, 'chest-supported-row'],[/lat pulldown/, 'lat-pulldown'],[/^dumbbell shoulder press$/, 'dumbbell-shoulder-press'],[/cable lateral raise/, 'cable-lateral-raise'],[/triceps pressdown/, 'triceps-pressdown'],[/dumbbell.*curl|biceps curl/, 'dumbbell-curl'],[/^back squat$/, 'back-squat'],[/romanian deadlift/, 'romanian-deadlift'],[/leg press/, 'leg-press'],[/leg curl/, 'leg-curl'],[/standing calf raise/, 'standing-calf-raise']];
+ const exactPhotoMap=[[/^chest press machine$/, 'chest-press-machine'],[/barbell bench press/, 'bench-press'],[/chest-supported row/, 'chest-supported-row'],[/lat pulldown/, 'lat-pulldown'],[/^dumbbell shoulder press$/, 'dumbbell-shoulder-press'],[/cable lateral raise/, 'cable-lateral-raise'],[/triceps pressdown/, 'triceps-pressdown'],[/dumbbell.*curl|biceps curl|hammer curl/, 'dumbbell-curl'],[/^back squat$/, 'back-squat'],[/romanian deadlift/, 'romanian-deadlift'],[/leg press/, 'leg-press'],[/leg curl/, 'leg-curl'],[/standing calf raise/, 'standing-calf-raise'],[/dumbbell step-up/, 'dumbbell-step-up'],[/dumbbell reverse lunge/, 'dumbbell-reverse-lunge'],[/walking lunge/, 'dumbbell-walking-lunge'],[/hip thrust/, 'barbell-hip-thrust']];
  const photoKey=(exactPhotoMap.find(([re])=>re.test(n))||[])[1]||'';
  const steps=guide.steps||[];
  const labels=['01 · POSISI AWAL','02 · FASE GERAK','03 · KEMBALI TERKONTROL'];
@@ -226,11 +226,11 @@ function photoStepSequence(guide, name){
   'Lakukan fase utama gerakan dengan kontrol dan jalur yang sesuai.',
   'Kembali ke posisi awal secara perlahan tanpa melepas kendali beban.'
  ];
- const hasSequence=['chest-press-machine','bench-press','chest-supported-row','lat-pulldown','dumbbell-shoulder-press','cable-lateral-raise','triceps-pressdown','dumbbell-curl','back-squat','romanian-deadlift','leg-press','leg-curl','standing-calf-raise'].includes(photoKey);
+ const hasSequence=['chest-press-machine','bench-press','chest-supported-row','lat-pulldown','dumbbell-shoulder-press','cable-lateral-raise','triceps-pressdown','dumbbell-curl','back-squat','romanian-deadlift','leg-press','leg-curl','standing-calf-raise','dumbbell-step-up','dumbbell-reverse-lunge','dumbbell-walking-lunge','barbell-hip-thrust'].includes(photoKey);
  if(!hasSequence){
   return `<section class="photo-guide"><div class="eyebrow">PANDUAN FOTO BERTAHAP</div><div class="photo-sequence-note">Foto bertahap khusus untuk <b>${name}</b> sedang disiapkan. Untuk sementara, gunakan video tutorial dan instruksi teknik khusus di bawah ini. Kami tidak menampilkan foto gerakan lain seolah-olah gerakan ini.</div></section>`;
  }
- return `<section class="photo-guide"><div class="eyebrow">STEP-BY-STEP PHOTO GUIDE · ${name}</div><div class="photo-steps">${steps.slice(0,3).map((step,i)=>`<article class="photo-step"><img src="./assets/steps/${photoKey}-step${i+1}.jpg" alt="${name} tahap ${i+1}" loading="lazy"><div class="step-copy"><div class="step-no">${labels[i]}</div><b>${['Persiapan posisi','Lakukan gerakan','Kembali dengan kontrol'][i]}</b><p>${step}</p></div></article>`).join('')}</div><p class="tiny photo-disclaimer">Foto adalah panduan visual bertahap. Sesuaikan rentang gerak dengan kemampuan dan alat yang digunakan.</p></section>`;
+ return `<section class="photo-guide"><div class="eyebrow">STEP-BY-STEP PHOTO GUIDE · ${name}</div><div class="photo-steps">${steps.slice(0,3).map((step,i)=>`<article class="photo-step"><img src="./assets/steps/${photoKey}-step${i+1}.jpg" alt="${name} tahap ${i+1}" loading="lazy"><div class="step-copy"><div class="step-no">${labels[i]}</div><b>${['Persiapan posisi','Lakukan gerakan','Kembali dengan kontrol'][i]}</b><p>${step}</p></div></article>`).join('')}</div><p class="tiny photo-disclaimer">Foto merupakan ilustrasi panduan visual bertahap. Ikuti instruksi teknik, gunakan beban yang dapat dikontrol, dan minta bantuan pelatih bila belum yakin.</p></section>`;
 }
 
 const gymEquipment={
