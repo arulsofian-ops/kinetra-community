@@ -1,0 +1,15 @@
+KINETRA v2.8 — CONSISTENT FULL-WIDTH EXERCISE PHOTOS
+
+Changes:
+- Removed conflicting historical CSS photo rules and consolidated one responsive full-width rule set.
+- All available exercise photos now use natural aspect ratio, full card width, no crop, no forced zoom, no blurred side fill.
+- Replaced Lat Pulldown sequence with clean horizontal frames.
+- Added dedicated Chest Press Machine sequence; it no longer reuses Barbell Bench Press images.
+- Updated service worker cache and precache list for all available step images.
+
+Important catalog status:
+- The repository contains 12 existing step-photo sequences plus the dedicated Chest Press Machine sequence.
+- This patch standardizes all available photo sequences; it does NOT claim that all 33 exercises have unique photo sequences.
+- Exercises without dedicated photos continue to show the explicit no-photo notice rather than a mismatched exercise image.
+
+Installation: replace index.html, app.js, sw.js, and merge the assets/steps folder. Keep Firebase files and Firestore rules unchanged.

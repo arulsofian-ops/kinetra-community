@@ -1,0 +1,13 @@
+KINETRA PHOTO MAPPING FIX — 2026-12-30
+
+Root cause fixed: four new photo sequences existed in assets/steps but app.js did not map their exercise names to those files.
+
+Added exact mappings and sequence allowlist entries for:
+- Dumbbell Step-Up
+- Dumbbell Reverse Lunge
+- Barbell Hip Thrust
+- Dumbbell Walking Lunge
+
+Updated service worker cache version and precache list for all 12 corresponding JPG files.
+
+This does not claim all 33 exercise slots now have dedicated photo sequences. The existing catalogue still has gaps for exercises without matching source photos.
